@@ -8,7 +8,7 @@
 #   - "R": bitmask indicating which columns REPEAT from previous row
 #          (bit i set => column i repeats).  R=3 (0b011) means cols 0,1
 #          repeat; R=6 (0b110) means cols 1,2 repeat.
-#   - ValueDicts: integer indices into a string dictionary (0-based).
+#   - ValueDicts: integer índices into a string dictionary (0-based).
 #
 # This is a reverse-engineered format -- no official specification exists.
 # It may change without notice.  The parser validates structural
@@ -69,14 +69,19 @@
     if (is.null(entry$C) && !is.null(entry$S)) next
 
     repeat_mask <- as.integer(entry$R %||% 0L)
-    # Power BI DSR uses unicode null-symbol as null-mask key.
-    # detect it via known aliases: "S0" first, then "O" (ASCII alias)
-    null_key <- "S0"
-    if (!null_key %in% names(entry)) {
-      null_key <- "O"
-      if (!null_key %in% names(entry)) null_key <- character(0)
+    # Power BI DSR uses a unicode null-symbol as null-mask key. Depending on
+    # the response encoding it may arrive as "S0", "O" or "\u00d8" (unicode null symbol);
+    # any key that is not C/R/S is treated as the null-mask key.
+    null_keys <- c("S0", "O", "\u00d8")
+    null_key <- intersect(null_keys, names(entry))
+    if (length(null_key) == 0L) {
+      null_key <- setdiff(names(entry), c("C", "R", "S"))
     }
-    null_mask <- if (length(null_key) > 0) as.integer(entry[[null_key]] %||% 0L) else 0L
+    null_mask <- if (length(null_key) > 0L) {
+      as.integer(entry[[null_key[1L]]] %||% 0L)
+    } else {
+      0L
+    }
     changed <- entry$C %||% list()
 
     row_vals <- vector("list", n_cols)

@@ -30,9 +30,9 @@ O cadastro inclui:
 
 | Coluna | Descrição |
 |--------|-----------|
-| `cod_municipio` | Código IBGE de 6 dígitos (330010–330620) |
-| `nome_municipio` | Nome do município |
-| `macrorregiao` | Macrorregião de saúde (SES-RJ) |
+| `codigo_ibge` | Código IBGE de 6 dígitos (330010–330630) |
+| `municipio` | Nome do município |
+| `macrorregiao_saude` | Macrorregião de saúde (SES-RJ) |
 | `regiao_saude` | Região de saúde |
 
 ## Macrorregiões de saúde
@@ -67,39 +67,24 @@ regioes <- vigiar_rj_regioes_saude()
 regioes
 ```
 
-## Download otimizado para o RJ
+## Download para o RJ
 
-Para tabelas grandes, o pacote usa uma estratégia de download particionado
-(ver [Limitações metodológicas](intro.qmd)):
+Para tabelas com coluna de UF, o pacote usa filtro de UF no servidor:
 
 ```{r}
 #| eval: false
-# Download particionado ASC+DESC para cobrir todo o range
 pm25_rj <- vigiar_baixar_rj("df_anual")
 ```
 
+O filtro no servidor recupera os 92 municípios em todos os anos disponíveis,
+sem o truncamento da API que afetava a partição ASC+DESC.
+
 ### Como funciona
 
-```
-┌─────────────────────────────────────────────────┐
-│                Estratégia RJ                     │
-│                                                  │
-│  1. Download ASC  → pega início do range (~15K) │
-│  2. Download DESC → pega final do range (~15K)  │
-│  3. Combina e remove duplicatas                  │
-│                                                  │
-│  Resultado: ~30 mil linhas (vs ~15 mil em       │
-│  download simples com limite da API             │
-└─────────────────────────────────────────────────┘
-```
-
-### Quando usar
-
-| Situação | Recomendação |
-|----------|-------------|
-| Tabelas < 15K linhas | `vigiar_baixar("tabela", uf = "RJ")` |
-| Tabelas > 15K linhas | `vigiar_baixar_rj("tabela")` |
-| Tabelas muito grandes (> 30 mil linhas) | Use filtros por ano ou região |
+O pacote identifica a coluna de UF da tabela e envia uma cláusula `Where` de
+igualdade ao Power BI. A resposta contém apenas os registros do RJ, o que
+reduz o volume transferido e evita o limite de linhas da API. Para tabelas
+sem coluna de UF, o pacote usa filtro local ou partição por ano.
 
 ## Análise agregada por macrorregião
 
@@ -134,17 +119,14 @@ Saída (exemplo):
 ```{r}
 #| eval: false
 # Série temporal com quebra por macrorregião
-series <- vigiar_rj_series(pm25,
-  variavel = "pm25_media_anual",
-  agrupamento = "macrorregiao"
-)
+series <- vigiar_rj_series(pm25, agregacao = "macrorregiao")
 ```
 
 ## Validação específica para o RJ
 
 ```{r}
 #| eval: false
-# Verificar se todos os códigos IBGE são do RJ (330010-330620)
+# Verificar se todos os códigos IBGE são do RJ (330010-330630)
 vigiar_validar_rj(pm25)
 
 # Validar códigos IBGE

@@ -43,6 +43,7 @@ VIGIAR_LIFECYCLE_STABLE <- c(
   "vigiar_classificar_alertas",
   "vigiar_comparar_snapshots",
   "vigiar_compliance_check",
+  "vigiar_concordancia",
   "vigiar_conectar",
   "vigiar_convencoes",
   "vigiar_desconectar",
@@ -96,7 +97,23 @@ VIGIAR_LIFECYCLE_STABLE <- c(
   "vigiar_variaveis",
   "vigiar_variaveis_nao_documentadas",
   "vigiar_variaveis_orfas",
-  "vigiar_verificar_snapshot"
+  "vigiar_verificar_snapshot",
+  "vigiar_tolerancias_indicadores",
+  "vigiar_tolerancia_indicador",
+  "vigiar_campos_codigo",
+  "vigiar_filtrar_municipio",
+  "vigiar_baixar_campos",
+  "vigiar_avaliar_reprodutibilidade",
+  "vigiar_estabilidade_fonte",
+  "vigiar_referencia_conferir",
+  "vigiar_referencia_ler",
+  "vigiar_referencia_modelo",
+  "vigiar_referencia_salvar",
+  "vigiar_referencia_validar",
+  "vigiar_registrar_historico",
+  "vigiar_validacao_completa",
+  "vigiar_protocolo_concordancia",
+  "vigiar_monitorar_esquema"
 )
 
 VIGIAR_LIFECYCLE_EXPERIMENTAL <- c(

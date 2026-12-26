@@ -1,6 +1,6 @@
 {
   "_comment": "Coverage ratchet baseline. Floors are the minimum acceptable line coverage (percentage), set ~3 points below the last measured values so formatting/line-accounting jitter does not break the build. Bump them after improving coverage; never lower them without justification.",
-  "overall_pct": 86,
+  "overall_pct": 88,
   "files": {
     "R/api.R": 97,
     "R/auditar.R": 93,
@@ -9,18 +9,23 @@
     "R/classes.R": 97,
     "R/client.R": 89,
     "R/compliance.R": 80,
+    "R/concordancia.R": 88,
     "R/conexao.R": 95,
     "R/diagnostic.R": 78,
     "R/dictionary.R": 78,
     "R/download.R": 93,
+    "R/estabilidade.R": 90,
     "R/exportar.R": 70,
     "R/lifecycle.R": 97,
     "R/log.R": 91,
     "R/parse.R": 83,
     "R/process.R": 91,
+    "R/referencia.R": 94,
+    "R/reprodutibilidade.R": 94,
     "R/resumo.R": 90,
     "R/rj.R": 92,
     "R/series.R": 84,
+    "R/validacao_completa.R": 91,
     "R/validar.R": 97,
     "R/zzz.R": 74
   }

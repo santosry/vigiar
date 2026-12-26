@@ -1,0 +1,4 @@
+"fonte","url","status","tem_pm25","observacao"
+"NOAA/NCEI Global Hourly (worldmet)","https://www.ncei.noaa.gov/access/services/data/v1","testada_sem_pm25",FALSE,"NOAA ISD/Global Hourly retorna variáveis meteorológicas (temperatura, vento, pressão, etc.) e não contém PM2.5; pacote worldmet 1.2.0 instalado e testado, também voltado a dados meteorológicos."
+"OpenAQ v3","https://api.openaq.org/v3/locations","indisponivel_sem_chave",NA,"HTTP 401: API v3 exige X-API-Key; não foi utilizada."
+"INEA AQMIS público","https://qualidadedoar.inea.rj.gov.br/INEAPublico/AMSTabularData","usada",TRUE,"Dados horários de MP2,5 (µg/m³) por estação; agregação diária (>=18 h) e anual (>=180 dias)."

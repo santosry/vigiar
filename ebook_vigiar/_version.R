@@ -21,7 +21,7 @@ vigiar_version <- tryCatch(
 
 vigiar_bibtex <- paste0(
   "@Manual{santos2026vigiar,\n",
-  "  title = {vigiar: VIGIAR Environmental Health Data for Rio de Janeiro},\n",
+  "  title = {vigiar: Environmental Health Data from the VIGIAR Dashboard in R},\n",
   "  author = {Ryan Santos},\n",
   "  year = {2026},\n",
   "  note = {R package version ", vigiar_version, "},\n",

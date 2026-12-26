@@ -174,6 +174,19 @@ test_that("schema lock round-trips and detects changes", {
   # Also accepts a lock object directly.
   diffs3 <- suppressMessages(vigiar_esquema_verificar(loaded))
   expect_true("nova_tabela" %in% diffs3$new_tables)
+
+  # Detect column type changes relative to the lock.
+  .vigiar_env$esquema$df_anual$Media_pm25$tipo <- "character"
+  diffs4 <- suppressMessages(vigiar_esquema_verificar(lock_path))
+  expect_true("df_anual" %in% names(diffs4$type_changes))
+  expect_equal(
+    diffs4$type_changes$df_anual$Media_pm25$antigo,
+    "numeric"
+  )
+  expect_equal(
+    diffs4$type_changes$df_anual$Media_pm25$novo,
+    "character"
+  )
 })
 
 test_that("schema lock helpers validate inputs", {

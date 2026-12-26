@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-21T18:00:47Z",
+  "vigiar_version": "0.8.0",
+  "protocolo_versao": "1.0.0",
+  "protocolo_sha256": "36a6155186337ca55651ff8da2c72dc37b971d0b1585f231170c5bc2021c1dbd",
+  "n_repeticoes": 3,
+  "monitoramento_status": "estavel",
+  "lock_mais_recente": "vigiar_schema_lock_2026-12-21.json",
+  "n_eventos_esquema": 65,
+  "n_alertas_esquema": 23,
+  "repetibilidade_identica": true,
+  "tabelas": {
+    "df_anual": true,
+    "df_mensal": true,
+    "pop": true
+  }
+}

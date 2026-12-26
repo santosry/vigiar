@@ -76,8 +76,10 @@ process_pm25 <- function(dados, tipo = c("anual", "mensal", "dias", "dias_conama
     mes_nome = "mes_nome",
     pm25 = "pm25_media",
     Media_pm25 = "pm25_media_anual",
+    "M\u00e9dia_pm25" = "pm25_media",
     t_dias = "pm25_media_periodo",
     n_dias = "n_dias_criticos",
+    n_dias_oms = "n_dias_criticos",
     n_dias_conama = "n_dias_criticos_conama",
     LAT = "latitude",
     LON = "longitude",
@@ -232,6 +234,7 @@ process_indicadores_saude <- function(dados,
     ano        = "ano",
     loc        = "codigo_localidade",
     cod        = "cod_municipio",
+    cod_mun    = "cod_municipio",
     lat        = "latitude",
     long       = "longitude",
     Alerta     = "alerta",
@@ -248,10 +251,28 @@ process_indicadores_saude <- function(dados,
   # Numeric columns
   for (col in c(
     "populacao_exposta", "estimativa", "ic_inferior",
-    "ic_superior", "ano", "cod_municipio", "codigo_localidade",
+    "ic_superior", "cod_municipio",
     "latitude", "longitude", "quartil_1", "quartil_2", "quartil_3"
   )) {
     if (col %in% names(dados)) dados[[col]] <- as.numeric(dados[[col]])
+  }
+  if ("codigo_localidade" %in% names(dados)) {
+    loc_num <- suppressWarnings(as.numeric(dados$codigo_localidade))
+    if (all(!is.na(loc_num))) {
+      dados$codigo_localidade <- loc_num
+    } else {
+      dados$codigo_localidade <- as.character(dados$codigo_localidade)
+    }
+  }
+  # In tb_muni the "ano" field stores epidemiological periods such as
+  # "2017-2019"; keep it as character when it is not purely numeric.
+  if ("ano" %in% names(dados)) {
+    ano_num <- suppressWarnings(as.numeric(dados$ano))
+    if (all(!is.na(ano_num))) {
+      dados$ano <- as.numeric(ano_num)
+    } else {
+      dados$ano <- as.character(dados$ano)
+    }
   }
 
   if ("cod_municipio" %in% names(dados)) {
@@ -312,9 +333,17 @@ process_fracao_atribuivel <- function(dados, ...) {
 
   for (col in c(
     "populacao_exposta", "fracao_atribuivel", "ic_inferior",
-    "ic_superior", "ano", "codigo_localidade"
+    "ic_superior", "ano"
   )) {
     if (col %in% names(dados)) dados[[col]] <- as.numeric(dados[[col]])
+  }
+  if ("codigo_localidade" %in% names(dados)) {
+    loc_num <- suppressWarnings(as.numeric(dados$codigo_localidade))
+    if (all(!is.na(loc_num))) {
+      dados$codigo_localidade <- loc_num
+    } else {
+      dados$codigo_localidade <- as.character(dados$codigo_localidade)
+    }
   }
 
   new_vigiar_tbl(

@@ -6,9 +6,9 @@
 #' `r lifecycle::badge("stable")`
 #'
 #' O pacote **vigiar** baixa, processa, valida e diagnostica dados de
-#' vigilancia em saude ambiental do dashboard VIGIAR do Ministerio da
-#' Saude, com foco no estado do Rio de Janeiro. Consulte
-#' \code{vigiar_lifecycle()} para ver o status individual de cada funcao.
+#' vigilância em saúde ambiental do dashboard VIGIAR do Ministério da
+#' Saúde, com foco no estado do Rio de Janeiro. Consulte
+#' \code{vigiar_lifecycle()} para ver o status individual de cada função.
 #' @keywords internal
 "_PACKAGE"
 
@@ -61,8 +61,8 @@ VIGIAR_API_CLUSTER <- paste0(
 
 .vigiar_env <- new.env(parent = emptyenv())
 # .vigiar_env$client holds the vigiar_client object (set by vigiar_conectar)
-# .vigiar_env$status_verificado guarda se o schema ao vivo ja foi validado
-# por vigiar_status() (prerequisito para downloads em pipelines nao interativos).
+# .vigiar_env$status_verificado guarda se o schema ao vivo já foi validado
+# por vigiar_status() (prerequisito para downloads em pipelines não interativos).
 
 .onLoad <- function(libname, pkgname) {
   .vigiar_env$status_verificado <- FALSE
@@ -79,8 +79,8 @@ VIGIAR_API_CLUSTER <- paste0(
 #' @param y Fallback value if \code{x} is NULL.
 #' @return \code{x} unless \code{x} is NULL, then \code{y}.
 #' @examples
-#' NULL %||% "padrao"
-#' "valor" %||% "padrao"
+#' NULL %||% "padrão"
+#' "valor" %||% "padrão"
 #' @name null-coalesce
 #' @rdname null-coalesce
 #' @aliases %||%

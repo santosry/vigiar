@@ -74,7 +74,7 @@ print.vigiar_client <- function(x, ...) {
 # ---- Internal: fetch schema --------------------------------------------------
 
 # Thin wrapper kept for internal callers; delegates to the canonical schema
-# fetcher in conexao.R so the parsing logic exists in a single place.
+# fetcher in conexão.R so the parsing logic exists in a single place.
 .vigiar_fetch_schema <- function(sid, cookies, timeout) {
   .vigiar_obter_esquema(
     list(

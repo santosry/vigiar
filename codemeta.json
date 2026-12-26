@@ -1,9 +1,9 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "vigiar: Download Data from the VIGIAR Environmental Health Surveillance Dashboard",
-  "description": "R package to download, process, validate and audit environmental health data from Brazil's VIGIAR (Vigilancia em Saude Ambiental) public Power BI dashboard. Includes PM2.5 air quality, population exposure, health indicators, indoor exposure data, benchmarking, compliance auditing, structured logging, and reproducibility snapshots.",
-  "version": "0.7.2",
+  "name": "vigiar: Environmental Health Data from the VIGIAR Dashboard in R",
+  "description": "R package to download, process, validate, audit and analyse environmental health data from Brazil's VIGIAR public Power BI dashboard, with initial focus on Campos dos Goytacazes and Rio de Janeiro state. Includes server-side municipal filtering, concordance assessment against the original panel with a frozen protocol and bootstrap intervals, an expanded independent reference bank, external comparison against INEA station measurements, source-stability monitoring against historical schema locks, reproducibility assessment, consolidated validation reports, snapshots with SHA256 checksums, and schema version locking.",
+  "version": "0.8.0",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/santosry/vigiar",
   "issueTracker": "https://github.com/santosry/vigiar/issues",
@@ -22,11 +22,28 @@
     }
   ],
   "keywords": [
-    "R", "air-quality", "PM2.5", "public-health", "epidemiology",
-    "Brazil", "VIGIAR", "Power-BI", "environmental-health",
-    "reproducibility", "data-validation", "audit"
+    "Brazil",
+    "Campos dos Goytacazes",
+    "FAIR",
+    "PM2.5",
+    "Power-BI",
+    "R",
+    "VIGIAR",
+    "air-quality",
+    "audit",
+    "concordance",
+    "data-validation",
+    "environmental-health",
+    "epidemiology",
+    "public-health",
+    "reproducibility",
+    "validation"
   ],
   "developmentStatus": "active",
   "runtimePlatform": "R >= 4.1.0",
-  "operatingSystem": ["Windows", "Linux", "macOS"]
+  "operatingSystem": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ]
 }

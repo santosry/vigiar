@@ -188,13 +188,13 @@ E use `vigiar_baixar_com_cache()` no script.
 
 ## Erros Comuns
 
-### "Nao foi possivel extrair o telemetrySessionId"
+### "Não foi possível extrair o telemetrySessionId"
 
 - O dashboard pode estar fora do ar
 - Sua conexão pode estar bloqueada (firewall, proxy)
 - Tente acessar o dashboard pelo navegador primeiro
 
-### "Nenhuma sessao ativa"
+### "Nenhuma sessão ativa"
 
 Execute `vigiar_conectar()` antes de qualquer operação.
 

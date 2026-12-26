@@ -34,7 +34,7 @@ Saída:
 # Validação IBGE: 5570 registros
 # Códigos válidos: 5570 (100.0%)
 # Códigos inválidos: 0
-# UF correspondente: RJ (330010-330620)
+# UF correspondente: RJ (330010-330630)
 ```
 
 ### O que é verificado:
@@ -84,7 +84,7 @@ Verifica:
 vigiar_validar_rj(pm25)
 ```
 
-Verifica se todos os códigos de município pertencem ao RJ (330010–330620).
+Verifica se todos os códigos de município pertencem ao RJ (330010–330630).
 
 ## Validação do dicionário
 

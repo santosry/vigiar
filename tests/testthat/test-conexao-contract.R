@@ -1,22 +1,20 @@
-# vigiar: contrato do mecanismo de conexao com o dashboard Power BI
+# vigiar: contrato do mecanismo de conexão com o dashboard Power BI
 #
-# Este teste valida, contra o dashboard real, que o padrao de extracao do
-# `telemetrySessionId` e dos cookies de sessao ainda funciona. Como o endpoint
-# "Publish to Web" e interno e nao contratual, mudancas de schema/HTML podem
+# Este teste valida, contra o dashboard real, que o padrão de extracao do
+# `telemetrySessionId` e dos cookies de sessão ainda funciona. Como o endpoint
+# "Publish to Web" e interno e não contratual, mudanças de schema/HTML podem
 # quebrar a regex silenciosamente; o teste de contrato transforma essa falha
-# em uma falha de build (CI agendado semanalmente) antes que o usuario final
+# em uma falha de build (CI agendado semanalmente) antes que o usuário final
 # seja afetado.
 #
-# Nao executa em CRAN nem em maquinas offline. Em CI regular (push/PR) e
-# desligado pela variavel VIGIAR_RUN_ONLINE_TESTS (veja .github/workflows).
+# Não executa em CRAN nem em maquinas offline. Em CI regular (push/PR) e
+# desligado pela variável VIGIAR_RUN_ONLINE_TESTS (veja .github/workflows).
 
 skip_on_cran()
-skip_if_offline()
-
-online <- identical(tolower(Sys.getenv("VIGIAR_RUN_ONLINE_TESTS")), "true")
-if (!online) {
-  skip("Teste de contrato desligado. Defina VIGIAR_RUN_ONLINE_TESTS=true para rodar.")
+if (identical(tolower(Sys.getenv("VIGIAR_RUN_ONLINE_TESTS", "")), "false")) {
+  skip("Teste de contrato desligado por VIGIAR_RUN_ONLINE_TESTS=false.")
 }
+skip_if_offline()
 
 test_that("padrao de extracao do telemetrySessionId continua valido", {
   resp <- httr2::request(VIGIAR_BASE_URL) |>
@@ -31,8 +29,8 @@ test_that("padrao de extracao do telemetrySessionId continua valido", {
     regexpr("(?<=telemetrySessionId = ')[^']+", html_content, perl = TRUE)
   )
 
-  # Se a estrutura do HTML mudou e a regex nao casou, este teste falha aqui,
-  # sinalizando a quebra antes de qualquer usuario final.
+  # Se a estrutura do HTML mudou e a regex não casou, este teste falha aqui,
+  # sinalizando a quebra antes de qualquer usuário final.
   expect_true(length(session_id) > 0,
     info = "telemetrySessionId nao encontrado no HTML do dashboard"
   )

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Relatorio de validacao vigiar</title>
+<style>body{font-family:Arial,sans-serif;margin:2rem;max-width:1100px}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:6px;text-align:left;font-size:0.9rem}
+th{background:#f0f4f8}code{background:#f5f5f5;padding:1px 4px}</style>
+</head><body>
+<h1>Relatorio consolidado de validacao - vigiar</h1>
+<p><strong>Data:</strong> 2026-12-21 14:59:12</p>
+<p><strong>Versao do pacote:</strong> 0.8.0</p>
+<p><strong>Tabela:</strong> df_anual | <strong>Escopo:</strong> rj</p>
+<p><strong>Checksum dos dados:</strong> <code>dc936633dbc50f385dc2a5f1ca627250764f2ae7138e35d8bca6f5fa04ebe305</code></p>
+<h2>Status geral: Aprovado</h2>
+<h2>Componentes</h2>
+<table><thead><tr><th>componente</th><th>status</th><th>detalhes</th><th>n_comparaveis</th></tr></thead><tbody><tr><td>integridade_estrutural</td><td>Aprovado</td><td>Schema e unidades OK (1472 linhas, 7 colunas, 0 duplicadas).</td><td></td></tr><tr><td>completude</td><td>Aprovado</td><td>0 valores ausentes (0.00% dos campos).</td><td></td></tr><tr><td>consistencia_geografica</td><td>Aprovado</td><td>92/92 municipios do RJ presentes; 1472 codigos IBGE validos.</td><td></td></tr><tr><td>consistencia_temporal</td><td>Aprovado</td><td>Faixa de anos: 2010-2025.</td><td></td></tr><tr><td>concordancia</td><td>Aprovado</td><td>n=184; vies=0.0000; MAE=0.0000; RMSE=0.0000; concordancia=100.00% (tolerancia=0.1); status=identico</td><td>184</td></tr><tr><td>reprodutibilidade</td><td>Aprovado</td><td>status=reproduzivel; 3 repeticoes; checksums identicos=sim</td><td></td></tr><tr><td>estabilidade_fonte</td><td>Aprovado</td><td>status=estavel; 0 evento(s); compromete extracoes anteriores=nao</td><td></td></tr></tbody></table>
+<h2>Problemas e ressalvas</h2>
+<p><em>Nenhum registro.</em></p>
+<h2>Limitacoes da avaliacao</h2>
+<ul><li>A concordancia depende de referencia independente obtida no painel original; sem referencia o componente e marcado como nao avaliado.</li><li>A repetibilidade da aquisicao online nao e testada localmente; o componente de reprodutibilidade cobre checksum e processamento.</li><li>Dados agregados por municipio/periodo nao permitem inferencia individual nem causal.</li><li>O endpoint publico do Power BI nao e uma API contratual e pode mudar sem aviso.</li><li>Concentracoes de PM2.5 do VIGIAR sao estimativas modeladas, nao medicoes diretas de estacoes de monitoramento.</li></ul>
+<h2>Concordancia com o painel</h2>
+<p>Status: <strong>identico</strong> | comparaveis: 184 | # Concordancia vigiar x painel VIGIAR Pares: 184 pareados | 1288 apenas no pacote | 0 apenas no painel Comparaveis: 184 | pares com ausente: 0 | tipo: numerico Coluna de valor: pm25_media_anual (pacote) vs valor_painel (painel)  Vies medio: 0.000000000000001327 | MAE: 0.00000000000001766 | RMSE: 0.00000000000002388 Erro maximo absoluto: 0.00000000000004974 | erro mediano absoluto: 0.00000000000001243 Erro relativo medio: 0.0000000000001184% | mediano: 0.00000000000008172% (n nao aplicavel: 0) Concordancia exata: 6.522% | dentro da tolerancia (|erro| &lt;= 0.1): 100% Correlacao (descritiva) Pearson: 1 | Spearman: 1 | CCC: 1 Bland-Altman 95%: [-0.00000000000004553, 0.00000000000004818] Divergencias (&gt; tolerancia): 0  Classificacao por limiar:   limiar 5: acordo 100% (IC95 97.95-100) | kappa NA (acima: 184 pacote vs 184 painel)   limiar 15: acordo 100% (IC95 97.95-100) | kappa 1 (acima: 79 pacote vs 79 painel)   limiar 25: acordo 100% (IC95 97.95-100) | kappa NA (acima: 0 pacote vs 0 painel)  Bootstrap (10000 reamostragens, IC95% percentil):   vies: 0.000000000000001327 (IC95 -0.000000000000002148-0.00000000000000476)   mae: 0.00000000000001766 (IC95 0.00000000000001536-0.00000000000002002)   rmse: 0.00000000000002388 (IC95 0.00000000000002152-0.00000000000002611)   ccc: 1 (IC95 1-1)   concordancia_pct: 100 (IC95 100-100)  Status: identico</p>
+</body></html>

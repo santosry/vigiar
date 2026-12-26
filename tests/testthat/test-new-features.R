@@ -15,8 +15,8 @@ test_that("vigiar_benchmark_tabelas errors without session", {
 })
 
 test_that("vigiar_health_check reports offline without a connection", {
-  # Simula uma conexao que falha de forma deterministica, independentemente
-  # de o ambiente de CI ter ou nao acesso ao dashboard.
+  # Simula uma conexão que falha de forma deterministica, independentemente
+  # de o ambiente de CI ter ou não acesso ao dashboard.
   testthat::local_mocked_bindings(
     vigiar_conectar = function(...) stop("mock: sem conexao"),
     .package = "vigiar"
@@ -113,10 +113,10 @@ test_that("vigiar_compliance_check runs all profiles", {
     ano = c(2022L, 2022L),
     stringsAsFactors = FALSE
   )
-  result <- vigiar_compliance_check(dados,
+  result <- suppressWarnings(vigiar_compliance_check(dados,
     tabela = "test",
     profiles = c("basico", "rigoroso", "rj", "corrupcao")
-  )
+  ))
   expect_s3_class(result, "vigiar_compliance")
   expect_equal(names(result), c("basico", "rigoroso", "rj", "corrupcao"))
 })
@@ -449,7 +449,9 @@ test_that("vigiar_compliance_check profile 'basico' works", {
 
 test_that("vigiar_compliance_check 'all' runs everything", {
   dados <- data.frame(cod_municipio = 355030L, sigla_uf = "SP", ano = 2022L)
-  result <- vigiar_compliance_check(dados, tabela = "test", profiles = "all")
+  result <- suppressWarnings(
+    vigiar_compliance_check(dados, tabela = "test", profiles = "all")
+  )
   expect_true("basico" %in% names(result))
   expect_true("rigoroso" %in% names(result))
   expect_true("rj" %in% names(result))

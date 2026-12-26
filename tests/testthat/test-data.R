@@ -19,7 +19,7 @@ test_that("pm25_rj_sample matches its documented structure", {
   expect_type(pm25_rj_sample$pm25_media_anual, "double")
   expect_true(all(pm25_rj_sample$sigla_uf == "RJ"))
   expect_true(all(pm25_rj_sample$cod_municipio >= 330010 &
-                    pm25_rj_sample$cod_municipio <= 330620))
+                    pm25_rj_sample$cod_municipio <= 330630))
   expect_true(all(pm25_rj_sample$pm25_media_anual > 0))
 })
 

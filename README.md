@@ -8,10 +8,31 @@
 [![R >= 4.1.0](https://img.shields.io/badge/R-%3E%3D%204.1.0-blue.svg)](https://www.r-project.org/)
 <!-- badges: end -->
 
-Pacote R para download, processamento, validação, auditoria e diagnóstico dos
-dados do [VIGIAR](https://app.powerbi.com/view?r=eyJrIjoiNmRhODQwNzItNThlOS00ZmQ4LWJjZmItZDYxOTNhOTRmYmFhIiwidCI6IjlhNTU0YWQzLWI1MmItNDg2Mi1hMzZmLTg0ZDg5MWU1YzcwNSJ9)
-(Vigilância em Saúde Ambiental) do Ministério da Saúde, com foco no estado do
-Rio de Janeiro (92 municípios e 9 macrorregiões de saúde SES-RJ).
+Pacote R para download, processamento, validação, auditoria, concordância e
+diagnóstico dos dados do [VIGIAR](https://app.powerbi.com/view?r=eyJrIjoiNmRhODQwNzItNThlOS00ZmQ4LWJjZmItZDYxOTNhOTRmYmFhIiwidCI6IjlhNTU0YWQzLWI1MmItNDg2Mi1hMzZmLTg0ZDg5MWU1YzcwNSJ9)
+(Vigilância em Saúde Ambiental) do Ministério da Saúde. O foco inicial é o
+município de **Campos dos Goytacazes (RJ, IBGE 330100)**, com suporte ao estado
+do Rio de Janeiro (92 municípios e 9 macrorregiões de saúde SES-RJ).
+
+Para baixar primeiro os dados de Campos, sem trazer a tabela do Brasil inteiro
+para a memória, use o filtro municipal no servidor do Power BI:
+
+```r
+library(vigiar)
+
+vigiar_conectar()
+vigiar_status()
+
+# Apenas Campos dos Goytacazes, filtrado na consulta (IBGE 330100)
+pm25_campos <- vigiar_baixar_campos("df_anual")
+dias_campos <- vigiar_baixar_campos("df_dias")
+pop_campos  <- vigiar_baixar_campos("pop")
+saude_campos <- vigiar_baixar_campos("tb_muni")
+```
+
+O pacote também mantém o fluxo para o estado do Rio de Janeiro
+(`vigiar_baixar_rj()`), agora com o cadastro dos 92 municípios corrigido e
+auditado contra a API oficial do IBGE.
 
 > **O vigiar desconfia dos dados antes de seduzir o pesquisador com gráficos.**
 
@@ -37,7 +58,12 @@ Ele disponibiliza:
 - indicadores de saúde (fração atribuível, desfechos);
 - exposição indoor a combustíveis sólidos;
 - cadastro oficial dos 92 municípios do Rio de Janeiro e das macrorregiões de saúde;
-- dicionário de variáveis consultável, com auditoria de cobertura documental.
+- dicionário de variáveis consultável, com auditoria de cobertura documental;
+- validação da concordância contra o painel original (`vigiar_concordancia()`),
+  banco de referência independente (`vigiar_referencia_*()`), monitoramento de
+  estabilidade da fonte (`vigiar_estabilidade_fonte()`), avaliação de
+  reprodutibilidade (`vigiar_avaliar_reprodutibilidade()`) e relatório
+  consolidado (`vigiar_validacao_completa()`).
 
 ## Qualidade e confiabilidade
 
@@ -74,7 +100,7 @@ mudar independentemente do pacote. O pacote tenta detectar essas mudanças
 (`vigiar_status()`, `vigiar_esquema_verificar()`) e falhar com mensagens
 claras, mas o acesso programático é engenharia reversa de um endpoint interno
 e não contratual do Power BI. Consulte a vinheta de
-[uso responsável](https://santosry.github.io/vigiar/articles/uso-responsavel-dados.html).
+[uso responsável](https://santosry.github.io/vigiar/articles/uso-responsável-dados.html).
 
 ## Instalação
 
@@ -129,6 +155,25 @@ print(diag)
 # Quais funções são estáveis?
 vigiar_lifecycle()
 ```
+
+## Validação, concordância e FAIR
+
+- `vigiar_concordancia()`: concordância numérica e categórica contra uma
+  referência independente exportada do painel.
+- `vigiar_referencia_*()`: banco de referência com metadados, evidências,
+  dupla conferência e histórico.
+- `vigiar_estabilidade_fonte()`: classificação de eventos de alteração
+  estrutural, de conteúdo, indisponibilidade, falha de comunicação e mudança
+  semântica.
+- `vigiar_avaliar_reprodutibilidade()`: repetibilidade de processamento,
+  snapshots e metadados.
+- `vigiar_tolerancias_indicadores()`: tolerâncias pré-especificadas por
+  indicador conforme a precisão de exibição do painel.
+- `vigiar_validacao_completa()`: relatório consolidado com exportação HTML,
+  CSV e JSON.
+
+Consulte `documentos/FAIR.md` e `documentos/README.md` para a organização dos artefatos,
+metadados e princípios FAIR.
 
 ## Documentação completa
 

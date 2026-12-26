@@ -1,0 +1,60 @@
+# Campos dos Goytacazes e o Rio de Janeiro {#campos}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+O foco inicial do **vigiar** é o município de Campos dos Goytacazes, no Norte
+fluminense (código IBGE 330100). O pacote também mantém suporte aos 92
+municípios e às 9 macrorregiões de saúde do Rio de Janeiro.
+
+## Baixar apenas Campos dos Goytacazes
+
+```{r}
+#| eval: false
+library(vigiar)
+
+vigiar_conectar()
+vigiar_status()
+
+pm25_campos <- vigiar_baixar_campos("df_anual")
+dias_campos <- vigiar_baixar_campos("df_dias")
+pop_campos  <- vigiar_baixar_campos("pop")
+saude_campos <- vigiar_baixar_campos("tb_muni")
+```
+
+O filtro é aplicado no servidor do Power BI por `filtro_municipio`, com o
+código IBGE 330100. A função `vigiar_filtrar_municipio()` aplica verificação
+local complementar e informa quantas linhas foram mantidas.
+
+## Baixar todos os municípios do Rio de Janeiro
+
+Tabelas com coluna de UF usam filtro de UF no servidor:
+
+```{r}
+#| eval: false
+pm25_rj <- vigiar_baixar_rj("df_anual")
+pop_rj  <- vigiar_baixar_rj("pop")
+```
+
+O filtro de UF recupera os 92 municípios em todos os anos disponíveis e evita
+o truncamento pelo limite de linhas da API.
+
+## Verificar o cadastro municipal
+
+```{r}
+#| eval: false
+rj_muni <- vigiar_rj_municipios()
+head(rj_muni)
+vigiar_campos_codigo()
+```
+
+O cadastro foi conferido contra a API oficial do IBGE e contém os 92 códigos de
+6 dígitos (330010 a 330630), nomes municipais e macrorregiões de saúde.

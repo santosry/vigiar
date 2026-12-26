@@ -31,6 +31,12 @@ navbar:
       - text: "Exploratory Analysis"
       - text: "Uso Responsavel dos Dados"
         href: articles/uso-responsavel-dados.html
+      - text: "-------"
+      - text: "Validation and Agreement"
+      - text: "Validation and Agreement with the Original Panel"
+        href: articles/validation-and-agreement.html
+      - text: "Aplicacao em Epidemiologia Ambiental"
+        href: articles/aplicacao-epidemiologia-ambiental.html
     news:
       text: News
       href: news/index.html
@@ -69,6 +75,20 @@ reference:
   - vigiar_validar_datas
   - vigiar_validar_unidades
   - vigiar_checar_dados
+  - vigiar_concordancia
+  - vigiar_protocolo_concordancia
+  - vigiar_tolerancias_indicadores
+  - vigiar_tolerancia_indicador
+  - vigiar_referencia_modelo
+  - vigiar_referencia_validar
+  - vigiar_referencia_salvar
+  - vigiar_referencia_ler
+  - vigiar_referencia_conferir
+  - vigiar_registrar_historico
+  - vigiar_estabilidade_fonte
+  - vigiar_monitorar_esquema
+  - vigiar_avaliar_reprodutibilidade
+  - vigiar_validacao_completa
   - vigiar_diagnostico
 - title: Diagnostics
   contents:
@@ -100,6 +120,9 @@ reference:
   - vigiar_agregar_tempo
 - title: Rio de Janeiro
   contents:
+  - vigiar_campos_codigo
+  - vigiar_filtrar_municipio
+  - vigiar_baixar_campos
   - vigiar_rj_municipios
   - vigiar_rj_macrorregioes
   - vigiar_rj_regioes_saude

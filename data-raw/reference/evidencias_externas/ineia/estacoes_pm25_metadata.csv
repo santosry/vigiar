@@ -1,0 +1,43 @@
+"estacao_id","estacao","regiao","parametro_id","parametro","cod_municipio","municipio"
+"67","Mt - Ibicuí","Região da Costa Verde","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"68","Mt - Praia Do Saco","Região da Costa Verde","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"75","BM - Bocaininha","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"76","BM - Roberto Silveira","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"77","BM - Vista Alegre","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"69","VR - Belmonte","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330630,"Volta Redonda"
+"70","VR - Retiro","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330630,"Volta Redonda"
+"71","VR - Santa Cecília","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330630,"Volta Redonda"
+"637","VR - Victoria Braile (Nossa Sra. das Graças)","Região do Médio Paraíba","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330630,"Volta Redonda"
+"18","BR - São Bernardo","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"33","DC - Vila São Luiz","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"41","Itb - Apa Guapimirim","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"40","Itb - Areal","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"38","Itb - Porto das Caixas","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"39","Itb - Sambaetiba","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"804","Itg - Brisamar","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330200,"Itaguaí"
+"66","Itg - Ilha Da Madeira","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330200,"Itaguaí"
+"60","Itg - Monte Serrat","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330200,"Itaguaí"
+"19","NI - Monteiro Lobato","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"229","Nit - Caio Martins","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"789","Pet - Retiro","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"61","RJ - Adalgisa Nery","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"20","RJ - Campo dos Afonsos","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"22","RJ - Centro","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"23","RJ - Engenhão","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"24","RJ - Gericinó","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"226","RJ - Lab. INEA","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"25","RJ - Lagoa","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"12","RJ - Largo do Bodegão","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"26","RJ - Lourenço Jorge","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"29","RJ - Manguinhos","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"224","RJ - Maracanã","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"21","RJ - Taquara","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"222","RJ - Urca","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330455,"Rio de Janeiro"
+"217","SC - 27ºBPM (Caminhão)","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"216","SC - João XXIII (Caminhao)","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"27","SG - UERJ","Região Metropolitana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",NA,NA
+"49","SJB - Açú 5º Distrito","Região Norte Fluminense","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330500,"São João da Barra"
+"48","SJB - Mato Escuro 5º Distrito","Região Norte Fluminense","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330500,"São João da Barra"
+"54","Cg - Euclidelândia","Região Serrana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330110,"Cantagalo"
+"51","Cg - Macuco","Região Serrana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330110,"Cantagalo"
+"50","Cg - Val Palmas","Região Serrana","20","MP2,5 - Partículas Inaláveis (<2,5µm) [µg/m³]",330110,"Cantagalo"

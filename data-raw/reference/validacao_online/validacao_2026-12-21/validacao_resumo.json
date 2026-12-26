@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-21 14:59:12",
+  "vigiar_version": "0.8.0",
+  "tabela": "df_anual",
+  "checksum_dados": "dc936633dbc50f385dc2a5f1ca627250764f2ae7138e35d8bca6f5fa04ebe305",
+  "status_geral": "Aprovado",
+  "componentes": [
+    {
+      "componente": "integridade_estrutural",
+      "status": "Aprovado",
+      "detalhes": "Schema e unidades OK (1472 linhas, 7 colunas, 0 duplicadas)."
+    },
+    {
+      "componente": "completude",
+      "status": "Aprovado",
+      "detalhes": "0 valores ausentes (0.00% dos campos)."
+    },
+    {
+      "componente": "consistencia_geografica",
+      "status": "Aprovado",
+      "detalhes": "92/92 municipios do RJ presentes; 1472 codigos IBGE validos."
+    },
+    {
+      "componente": "consistencia_temporal",
+      "status": "Aprovado",
+      "detalhes": "Faixa de anos: 2010-2025."
+    },
+    {
+      "componente": "concordancia",
+      "status": "Aprovado",
+      "detalhes": "n=184; vies=0.0000; MAE=0.0000; RMSE=0.0000; concordancia=100.00% (tolerancia=0.1); status=identico",
+      "n_comparaveis": 184
+    },
+    {
+      "componente": "reprodutibilidade",
+      "status": "Aprovado",
+      "detalhes": "status=reproduzivel; 3 repeticoes; checksums identicos=sim"
+    },
+    {
+      "componente": "estabilidade_fonte",
+      "status": "Aprovado",
+      "detalhes": "status=estavel; 0 evento(s); compromete extracoes anteriores=nao"
+    }
+  ]
+}

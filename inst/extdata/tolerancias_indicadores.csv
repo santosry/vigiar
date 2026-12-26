@@ -1,0 +1,11 @@
+indicador,unidade,precisao_exibicao,tolerancia_absoluta,justificativa
+pm25_media_anual,ug/m3,0.1,0.1,Concentracao de PM2.5 exibida com uma casa decimal no painel
+pm25_media,ug/m3,0.1,0.1,Concentracao de PM2.5 exibida com uma casa decimal no painel
+pm25_media_periodo,ug/m3,0.1,0.1,Concentracao media do periodo exibida com uma casa decimal
+n_dias_criticos,dias,1,1,Contagem de dias exibida como numero inteiro
+n_dias_criticos_conama,dias,1,1,Contagem de dias exibida como numero inteiro
+populacao_exposta,pessoas,1,1,Contagem de pessoas exibida como numero inteiro
+populacao,pessoas,1,1,Contagem de pessoas exibida como numero inteiro
+estimativa,casos_ou_obitos,1,1,Estimativa de indicador de saude exibida como numero inteiro
+fracao_atribuivel,proporcao,0.01,0.01,Fracao exibida com duas casas decimais
+percentual_combustiveis,percentual,0.1,0.1,Percentual exibido com uma casa decimal

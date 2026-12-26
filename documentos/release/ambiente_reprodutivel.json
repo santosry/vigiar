@@ -1,0 +1,28 @@
+{
+  "data": "2026-12-21",
+  "vigiar_version": "0.8.0",
+  "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+  "platform": "x86_64-w64-mingw32",
+  "git_commit": "7a2457607b41323969d30e8de3a6a79ed4c3bee3",
+  "tarball": "vigiar_0.8.0.tar.gz",
+  "tarball_sha256": "6ee6aa2b9fd95c11bd9c4ba74d4df0b6dc36b6ae19e459cafc41f4954271e22d",
+  "doi": "pendente de submissão do manuscrito",
+  "dependencias": {
+    "checkmate": "2.3.4",
+    "cli": "3.6.6",
+    "curl": "7.1.0",
+    "dplyr": "1.2.1",
+    "httr2": "1.3.0",
+    "jsonlite": "2.0.0",
+    "openssl": "2.4.2",
+    "rlang": "1.3.0",
+    "tibble": "3.3.1",
+    "tools": "4.6.1",
+    "testthat": "3.3.2",
+    "withr": "3.0.3",
+    "knitr": "1.52",
+    "rmarkdown": "2.32",
+    "lifecycle": "1.0.5",
+    "arrow": "25.0.1"
+  }
+}

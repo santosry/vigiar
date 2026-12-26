@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "vigiar: VIGIAR Environmental Health Data for Rio de Janeiro"
-version: 0.7.2
-date-released: 2026-07-19
+title: "vigiar: Environmental Health Data from the VIGIAR Dashboard in R"
+version: 0.8.0
+date-released: 2026-12-21
 authors:
   - family-names: Santos
     given-names: Ryan
@@ -22,3 +22,7 @@ keywords:
   - brazil
   - rio-de-janeiro
   - health-surveillance
+  - Campos-dos-Goytacazes
+  - validation
+  - concordance
+  - FAIR

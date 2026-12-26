@@ -10,7 +10,8 @@
   ordenar_por = NULL,
   limite = NULL,
   modelo_id,
-  direcao = 1L
+  direcao = 1L,
+  where = NULL
 )
 }
 \arguments{
