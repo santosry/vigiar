@@ -15,8 +15,10 @@ book:
     - exploracao.qmd
     - download.qmd
     - rio_de_janeiro.qmd
+    - campos.qmd
     - processamento.qmd
     - validacao.qmd
+    - concordancia.qmd
     - diagnostico.qmd
     - auditoria.qmd
     - cache_reprodutibilidade.qmd

@@ -123,7 +123,7 @@ vigiar_descrever_variavel <- function(dominio, variavel) {
 #' Open VIGIAR conventions documentation
 #'
 #' Opens the online conventions page (equivalent to microdatasus
-#' "Convencoes SIH-RD").
+#' "Convenções SIH-RD").
 #'
 #' @export
 #' @examples

@@ -47,7 +47,7 @@ Checksum SHA256: a1b2c3d4e5f6...
 2. CÓDIGOS IBGE
 --------------------------------------------------
   Total: 5570 | Válidos: 5570 (100%)
-  Range RJ: 330010–330620 | Conformidade: ok
+  Range RJ: 330010–330630 | Conformidade: ok
 
 --------------------------------------------------
 3. CONSISTÊNCIA TEMPORAL

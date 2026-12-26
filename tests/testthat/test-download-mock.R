@@ -157,3 +157,69 @@ test_that(".vigiar_catalogo returns the table catalogue", {
   expect_true(all(c("tabela", "descricao", "categoria") %in% names(cat0)))
   expect_gt(nrow(cat0), 20)
 })
+
+
+test_that("vigiar_baixar with filtro_municipio builds a server-side Where clause", {
+  .vigiar_ready_session()
+  captured <- new.env(parent = emptyenv())
+  local_mocked_bindings(
+    .vigiar_executar_query = function(sessao, query, timeout) {
+      captured$query <- query
+      list(fake = TRUE)
+    },
+    .vigiar_parse_dados = function(resposta, tabela) {
+      tibble::tibble(muni = 330100L, ano = 2022L, Media_pm25 = 9)
+    },
+    .package = "vigiar"
+  )
+  res <- suppressMessages(vigiar_baixar("df_anual", filtro_municipio = 330100L))
+  expect_equal(nrow(res), 1L)
+  expect_equal(res$muni, 330100L)
+  cmd <- captured$query$queries[[1]]$Query$Commands[[1]]$SemanticQueryDataShapeCommand
+  expect_equal(cmd$Query$Where[[1]]$Condition$Comparison$ComparisonKind, 0L)
+  expect_equal(
+    cmd$Query$Where[[1]]$Condition$Comparison$Left$Column$Property,
+    "muni"
+  )
+  expect_equal(
+    cmd$Query$Where[[1]]$Condition$Comparison$Right$Literal$Value,
+    "330100L"
+  )
+})
+
+test_that("vigiar_baixar rejects filtro_municipio on tables without municipality", {
+  .vigiar_ready_session()
+  local_mocked_bindings(
+    .vigiar_check_tabela = function(tabela) invisible(TRUE),
+    .package = "vigiar"
+  )
+  .vigiar_env$esquema$sem_muni <- list(x = list(nome = "x", tipo = "numeric"))
+  expect_error(
+    suppressMessages(vigiar_baixar("sem_muni", filtro_municipio = 330100L)),
+    "coluna municipal"
+  )
+})
+
+
+test_that("vigiar_baixar with filtro_uf builds a server-side UF filter", {
+  .vigiar_ready_session()
+  .vigiar_env$esquema$df_anual$UF <- list(nome = "UF", tipo = "character")
+  captured <- new.env(parent = emptyenv())
+  local_mocked_bindings(
+    .vigiar_executar_query = function(sessao, query, timeout) {
+      captured$query <- query
+      list(fake = TRUE)
+    },
+    .vigiar_parse_dados = function(resposta, tabela) {
+      tibble::tibble(muni = 330100L, UF = "RJ", ano = 2022L, Media_pm25 = 9)
+    },
+    .package = "vigiar"
+  )
+  res <- suppressMessages(
+    vigiar_baixar("df_anual", filtro_uf = "RJ", uf = NULL)
+  )
+  expect_equal(nrow(res), 1L)
+  cmd <- captured$query$queries[[1]]$Query$Commands[[1]]$SemanticQueryDataShapeCommand
+  expect_equal(cmd$Query$Where[[1]]$Condition$Comparison$Left$Column$Property, "UF")
+  expect_equal(cmd$Query$Where[[1]]$Condition$Comparison$Right$Literal$Value, "'RJ'")
+})

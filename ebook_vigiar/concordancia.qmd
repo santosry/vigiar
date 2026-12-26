@@ -1,0 +1,131 @@
+# Concordância com o Painel Original
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+Validar os dados baixados pelo pacote contra o painel oficial é parte
+essencial de uma análise reprodutível. A função `vigiar_concordancia()`
+compara um conjunto obtido pelo **vigiar** com uma referência exportada
+do painel VIGIAR, pareando os registros por município, ano e,
+opcionalmente, mês.
+
+## Uso básico
+
+```{r}
+#| eval: false
+library(vigiar)
+
+# Dados obtidos pelo pacote
+vigiar_conectar()
+pm25 <- process_pm25(vigiar_baixar_rj("df_anual"), tipo = "anual")
+
+# Referência exportada do painel VIGIAR (CSV ou data.frame)
+painel_ref <- read.csv("referencia_painel_vigiar.csv")
+
+conc <- vigiar_concordancia(
+  pacote = pm25,
+  painel = painel_ref,
+  chaves = c("cod_municipio", "ano"),
+  tolerancia = vigiar_tolerancia_indicador("pm25_media_anual"),
+  limiares = c(5, 15, 25),
+  tolerancias = c(0.01, 0.1, 0.5, 1),
+  n_bootstrap = 10000L,
+  seed = 20261221L
+)
+
+conc
+```
+
+A saída informa:
+
+- quantos registros foram pareados e quantos existem apenas em um dos
+  conjuntos;
+- erro médio (viés), MAE, RMSE, erro máximo e mediano absoluto;
+- correlação de Pearson e de Spearman (apenas descritivas), CCC de Lin e
+  limites de Bland-Altman (95%);
+- percentual de pares dentro da tolerância;
+- intervalos de confiança de 95% por bootstrap não paramétrico para viés,
+  MAE, RMSE, CCC e percentual dentro da tolerância (`n_bootstrap`, `seed`);
+- intervalos de confiança de Wilson para o acordo por limiar e IC bootstrap
+  para o kappa (`kappa_ic95_inferior`/`kappa_ic95_superior`);
+- divergências ordenadas pelo erro absoluto;
+- acordo de classificação (percentual e kappa) nos limiares informados;
+- análise de sensibilidade para outras tolerâncias;
+- tabela de comparação e lista de divergências;
+- histórico de execução em CSV.
+
+## Banco de referência e tolerâncias
+
+Use `vigiar_referencia_modelo()` e `vigiar_referencia_validar()` para registrar
+valores obtidos diretamente no painel, com data de consulta, filtros, precisão
+numérica, evidência documental e dupla conferência. `vigiar_referencia_salvar()`
+preserva evidências com manifesto SHA-256 e `vigiar_registrar_historico()`
+mantém o histórico das comparações.
+
+As tolerâncias por indicador estão em `inst/extdata/tolerancias_indicadores.csv`
+e podem ser consultadas com `vigiar_tolerancias_indicadores()` e
+`vigiar_tolerancia_indicador()`.
+
+## Estabilidade, reprodutibilidade e relatório consolidado
+
+`vigiar_estabilidade_fonte()` classifica alterações do painel em estruturais,
+de conteúdo, indisponibilidade temporária, falha de comunicação e mudança
+semântica. `vigiar_avaliar_reprodutibilidade()` repete o processamento e
+compara checksums. `vigiar_validacao_completa()` integra integridade,
+completude, consistência geográfica e temporal, concordância,
+reprodutibilidade e estabilidade, com status Aprovado, Aprovado com ressalvas,
+Reprovado ou Não avaliado, e exportação HTML, CSV e JSON.
+
+## Interpretação dos status
+
+| Status | Significado |
+|--------|-------------|
+| `identico` | Todos os pares estão dentro da tolerância. |
+| `concordante` | Pelo menos 95% dos pares estão dentro da tolerância. |
+| `divergente` | Menos de 95% dos pares dentro da tolerância. |
+| `sem_dados` | Não há pares comparáveis. |
+
+## Inspecionando as divergências
+
+```{r}
+#| eval: false
+# Registros com maior diferença absoluta
+head(conc$divergencias, 10)
+
+# Tabela completa pareada
+head(conc$comparacao)
+
+# Métricas em formato de lista
+conc$metricas
+
+# Acordo por limiar (se informado), com IC de Wilson para o acordo
+conc$classificacao
+
+# Intervalos de confiança bootstrap (se n_bootstrap > 0)
+conc$bootstrap$metricas
+```
+
+O bootstrap reamostra os pares (município-ano) com reposição e usa o
+intervalo percentil de 95%. O valor de `seed` garante reprodutibilidade e o
+estado do gerador de números aleatórios é restaurado ao final da chamada.
+Quando `n_bootstrap = 0` (padrão), nenhum bootstrap é executado.
+
+## Boas práticas
+
+1. Exporte a referência do painel nas mesmas unidades e na mesma
+   agregação temporal dos dados do pacote.
+2. Documente a data de exportação e a versão do pacote usada.
+3. Registre a tolerância adotada antes da análise (por exemplo, a
+   precisão de exibição do painel).
+4. Reporte os resultados de concordância no artigo ou relatório, mesmo
+   quando o status for `identico`.
+5. Salve o checksum dos dados com `vigiar_checksum()` e/ou um snapshot
+   para garantir reprodutibilidade.

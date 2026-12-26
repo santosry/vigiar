@@ -496,7 +496,7 @@ vigiar_esquema_carregar_lock <- function(caminho = "vigiar_schema_lock.json") {
   }
   lock <- jsonlite::fromJSON(caminho, simplifyVector = FALSE)
   # Normaliza a lista de tabelas para vetor de caracteres (fromJSON com
-  # simplifyVector = FALSE devolve list, mas o resto do codigo espera chr).
+  # simplifyVector = FALSE devolve list, mas o resto do código espera chr).
   if (!is.null(lock$tabelas)) {
     lock$tabelas <- vapply(lock$tabelas, as.character, character(1),
       USE.NAMES = FALSE
@@ -556,6 +556,10 @@ vigiar_esquema_verificar <- function(lock_path = "vigiar_schema_lock.json") {
   # Column changes in common tables
   common <- intersect(live_tables, locked_tables)
   col_changes <- list()
+  type_changes <- list()
+  tipo_coluna <- function(col_meta) {
+    if (is.list(col_meta)) col_meta$tipo %||% NA_character_ else NA_character_
+  }
 
   for (tab in common) {
     live_cols <- names(.vigiar_env$esquema[[tab]])
@@ -566,6 +570,17 @@ vigiar_esquema_verificar <- function(lock_path = "vigiar_schema_lock.json") {
 
     if (length(added) > 0 || length(removed) > 0) {
       col_changes[[tab]] <- list(added = added, removed = removed)
+    }
+
+    for (col in intersect(live_cols, lock_cols)) {
+      live_type <- tipo_coluna(.vigiar_env$esquema[[tab]][[col]])
+      lock_type <- tipo_coluna(lock$esquema[[tab]][[col]])
+      if (!identical(live_type, lock_type)) {
+        type_changes[[tab]][[col]] <- list(
+          antigo = lock_type,
+          novo = live_type
+        )
+      }
     }
   }
 
@@ -581,6 +596,22 @@ vigiar_esquema_verificar <- function(lock_path = "vigiar_schema_lock.json") {
       }
     }
     diffs$col_changes <- col_changes
+  }
+
+  if (length(type_changes) > 0) {
+    n_tipos <- sum(vapply(type_changes, length, integer(1)))
+    cli::cli_alert_warning(
+      "Mudancas de tipo em {n_tipos} coluna(s):"
+    )
+    for (tab in names(type_changes)) {
+      for (col in names(type_changes[[tab]])) {
+        mudanca <- type_changes[[tab]][[col]]
+        cli::cli_text(
+          "  {tab}: {col} ({mudanca$antigo} -> {mudanca$novo})"
+        )
+      }
+    }
+    diffs$type_changes <- type_changes
   }
 
   if (length(diffs) == 0) {

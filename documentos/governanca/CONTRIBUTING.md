@@ -5,20 +5,20 @@ desenvolvimento do vigiar.
 
 ## Reportando problemas
 
-### Mudancas no portal VIGIAR
+### Mudanças no portal VIGIAR
 
-Se o dashboard do Power BI mudar e as funcoes pararem de funcionar:
+Se o dashboard do Power BI mudar e as funções pararem de funcionar:
 
 1. Verifique se o problema persiste executando `vigiar_conectar(refresh = TRUE)`
 2. Rode `vigiar_status()` para comparar o esquema atual com o cache
 3. Abra uma issue com o template **Schema Change** incluindo:
-   - Data e hora da ultima conexao bem-sucedida
+   - Data e hora da última conexão bem-sucedida
    - Mensagem de erro completa
    - Tabelas que mudaram (use `vigiar_comparar_schema()`)
 
 ### Bug reproducible
 
-Para reportar um bug, inclua um exemplo minimo reproduzivel:
+Para reportar um bug, inclua um exemplo mínimo reproduzível:
 
 ```r
 library(vigiar)
@@ -31,13 +31,13 @@ vigiar_desconectar()
 
 Use o template **Bug Report** e inclua `sessionInfo()`.
 
-### Erro de municipio ou codigo IBGE
+### Erro de município ou código IBGE
 
-Se encontrar municipios faltando ou codigos IBGE incorretos:
+Se encontrar municípios faltando ou códigos IBGE incorretos:
 
 1. Rode `vigiar_rj_municipios()` para ver o registro atual
-2. Confirme o codigo no site do IBGE (https://cidades.ibge.gov.br)
-3. Abra issue com o template **Municipio/IBGE**
+2. Confirme o código no site do IBGE (https://cidades.ibge.gov.br)
+3. Abra issue com o template **Município/IBGE**
 
 ## Ambiente de desenvolvimento
 
@@ -47,7 +47,7 @@ Se encontrar municipios faltando ou codigos IBGE incorretos:
 - Git
 - Pacotes: `devtools`, `testthat`, `roxygen2`, `pkgdown`, `lintr`, `renv`
 
-### Configuracao inicial
+### Configuração inicial
 
 ```r
 # Clonar o repositorio
@@ -84,7 +84,7 @@ pkgdown::build_site()
 
 ### Testes online
 
-Testes que requerem internet sao controlados pela variavel de ambiente
+Testes que requerem internet são controlados pela variável de ambiente
 `VIGIAR_RUN_ONLINE_TESTS`. Para roda-los:
 
 ```r
@@ -92,9 +92,9 @@ Sys.setenv(VIGIAR_RUN_ONLINE_TESTS = "true")
 devtools::test()
 ```
 
-Na CI (GitHub Actions), os testes online sao desligados por padrao.
+Na CI (GitHub Actions), os testes online são desligados por padrão.
 
-### Atualizando o dicionario de variaveis
+### Atualizando o dicionario de variáveis
 
 Se o schema do VIGIAR mudar:
 
@@ -104,10 +104,10 @@ source("data-raw/dictionary.R")
 
 ### Adicionando suporte a novo estado
 
-Para expandir alem do RJ:
+Para expandir além do RJ:
 
-1. Crie um data frame similar a `RJ_MUNICIPIOS` com os municipios do estado
-2. Adicione a constante `XX_MUNICIPIOS` e funcoes de validacao
+1. Crie um data frame similar a `RJ_MUNICIPIOS` com os municípios do estado
+2. Adicione a constante `XX_MUNICIPIOS` e funções de validação
 3. Atualize `vigiar_checar_cobertura_espacial()` com o novo escopo
 4. Envie um PR com o template **Feature Request**
 
@@ -152,25 +152,25 @@ vignettes/
   uso-responsavel-dados.Rmd  Limitacoes e etica
 ```
 
-## Convencoes de codigo
+## Convenções de código
 
-- Funcoes exportadas: `vigiar_` prefixo, snake_case, sem acentos
-- Funcoes internas: `.vigiar_` prefixo
+- Funções exportadas: `vigiar_` prefixo, snake_case, sem acentos
+- Funções internas: `.vigiar_` prefixo
 - Classes S3: `vigiar_` prefixo (ex: `vigiar_tbl`, `vigiar_diagnostic`)
 - Mensagens usam `cli::` para formatacao
 - Logging usa `.vigiar_log()` para registro estruturado
 
 ## Regras de versionamento
 
-- **Nao versione copias completas do pacote dentro do proprio repositorio.**
-  A arvore raiz e a unica fonte de verdade; copias completas (como pastas
+- **Não versione copias completas do pacote dentro do próprio repositório.**
+  A arvore raiz e a única fonte de verdade; copias completas (como pastas
   `vigiar/`, `vigiar_audit/` ou `vigiar_repo/`) geram ambiguidade e deriva
-  documental. Use branches/tags ou o historico do Git para preservar
-  versoes antigas.
+  documental. Use branches/tags ou o histórico do Git para preservar
+  versões antigas.
 
 ## Processo de review
 
-1. Fork o repositorio
+1. Fork o repositório
 2. Crie um branch: `git checkout -b feature/nome-da-feature`
 3. Faca commits atomicos com mensagens descritivas
 4. Rode `devtools::check()` para garantir 0 errors, 0 warnings
@@ -179,4 +179,4 @@ vignettes/
 
 ## Licenca
 
-Ao contribuir, voce concorda que seu codigo sera licenciado sob MIT.
+Ao contribuir, voce concorda que seu código será licenciado sob MIT.

@@ -207,7 +207,10 @@ test_that(".vigiar_parse_dados resolves ValueDicts", {
 
 test_that(".vigiar_parse_dados handles empty response gracefully", {
   resp <- list(results = list(list(result = list(data = list()))))
-  df <- .vigiar_parse_dados(resp, "vazia")
+  expect_warning(
+    df <- .vigiar_parse_dados(resp, "vazia"),
+    "DSR ausente"
+  )
   expect_equal(nrow(df), 0)
 })
 
@@ -488,7 +491,7 @@ test_that("vigiar_resumo S3 generic dispatches", {
   expect_s3_class(res, "tbl_df")
 })
 
-# ── Time series ───────────────────────────────────────────────────────────────
+# ── Time séries ───────────────────────────────────────────────────────────────
 
 test_that("vigiar_agregar_tempo aggregates by year", {
   dados <- data.frame(
@@ -725,4 +728,47 @@ test_that("vigiar_resumo handles default fallback", {
   res <- vigiar_resumo(dados)
   expect_s3_class(res, "tbl_df")
   expect_equal(res$n_observacoes, 5)
+})
+
+
+test_that(".vigiar_parse_dados respects null mask key Ø", {
+  schema <- list(
+    list(N = "G0", T = 1L),
+    list(N = "G1", T = 1L),
+    list(N = "G2", T = 1L)
+  )
+  names(schema) <- c("Indicador", "Alerta", "cod_mun")
+  for (i in seq_along(schema)) schema[[i]]$Name <- names(schema)[i]
+  dm0 <- list(
+    list(S = schema, C = list(0L, 330100L, 519259L), "Ø" = 2L)
+  )
+  resp <- .make_dsr_response(schema, dm0)
+  df <- .vigiar_parse_dados(resp, "tb_muni")
+  expect_true(is.na(df$Alerta[1]))
+  expect_equal(df$cod_mun[1], "330100")
+  expect_equal(df$Indicador[1], "0")
+})
+
+
+test_that("process_pm25 maps n_dias_oms and process_indicadores_saude keeps periods", {
+  dias <- data.frame(
+    ID_MUNI = 330100L, mes = 1L, ano = 2022L,
+    n_dias_oms = 5L, n_dias_conama = 1L, t_dias = 30L,
+    stringsAsFactors = FALSE
+  )
+  res <- process_pm25(dias, tipo = "dias")
+  expect_true("n_dias_criticos" %in% names(res))
+  expect_equal(res$n_dias_criticos, 5L)
+  expect_equal(res$n_dias_criticos_conama, 1L)
+
+  saude <- data.frame(
+    Indicador = "obitos", est = 10, low = 8, high = 12,
+    desfecho = "Respiratorio", ano = "2023-2025",
+    loc = "Municipio", cod_mun = 330100L,
+    stringsAsFactors = FALSE
+  )
+  res2 <- process_indicadores_saude(saude, agregacao = "municipio")
+  expect_equal(res2$cod_municipio, 330100)
+  expect_equal(res2$ano, "2023-2025")
+  expect_equal(res2$estimativa, 10)
 })

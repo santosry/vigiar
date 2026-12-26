@@ -1,0 +1,84 @@
+{
+  "versao": "1.0.0",
+  "congelado_em": "2026-12-21",
+  "descricao": "Protocolo de referência congelado para avaliação de concordância do pacote vigiar contra o painel VIGIAR.",
+  "fonte_primaria": "Painel público VIGIAR (Ministério da Saúde), Power BI Publish to Web.",
+  "referencia_independente": {
+    "extracao": "Duas extrações independentes (A e B) em sessões novas, com parser DSR e cliente HTTP próprios, sem usar funções do pacote.",
+    "evidencias": "data-raw/reference/evidencias/",
+    "manifesto": "data-raw/reference/evidencias_manifesto.csv"
+  },
+  "tabelas": [
+    {
+      "tabela": "df_anual",
+      "indicadores": ["pm25_media_anual"],
+      "chaves": ["cod_municipio", "ano"],
+      "tolerancia_absoluta": 0.1,
+      "precisao_exibicao": 0.1,
+      "unidade": "ug/m3"
+    },
+    {
+      "tabela": "df_dias",
+      "indicadores": ["n_dias_criticos", "n_dias_criticos_conama"],
+      "chaves": ["cod_municipio", "ano", "mes"],
+      "tolerancia_absoluta": 1,
+      "precisao_exibicao": 1,
+      "unidade": "dias"
+    },
+    {
+      "tabela": "pop",
+      "indicadores": ["populacao"],
+      "chaves": ["cod_municipio", "ano"],
+      "tolerancia_absoluta": 1,
+      "precisao_exibicao": 1,
+      "unidade": "pessoas"
+    },
+    {
+      "tabela": "tb_muni",
+      "indicadores": ["estimativa"],
+      "chaves": ["cod_municipio", "ano", "desfecho", "tipo_indicador"],
+      "tolerancia_absoluta": 1,
+      "precisao_exibicao": 1,
+      "unidade": "casos_ou_obitos"
+    }
+  ],
+  "tolerancias_arquivo": "inst/extdata/tolerancias_indicadores.csv",
+  "regras_pareamento": {
+    "chaves_duplicadas": "erro",
+    "chaves_incompletas": "excluir e contar",
+    "pares_ausentes_em_um_conjunto": "reportar, sem imputacao",
+    "valores_ausentes": "excluir do calculo e contar"
+  },
+  "regras_exclusao": [
+    "Ano de 2020 excluído da referência df_anual por cobertura incompleta do painel.",
+    "Registros de tb_muni com estimativa ausente (alerta de população < 10 mil habitantes) excluídos sem imputação.",
+    "Estações INEA com menos de 180 dias válidos no ano excluídas da validação externa."
+  ],
+  "bootstrap": {
+    "n_reamostragens": 10000,
+    "nivel_confianca": 0.95,
+    "semente": 20261221,
+    "tipo": "percentil",
+    "unidade_reamostragem": "pares município-ano"
+  },
+  "limiares": [5, 15, 25],
+  "sensibilidade_tolerancias": [0.01, 0.1, 0.5, 1],
+  "regras_status": {
+    "identico": "todos os pares dentro da tolerância",
+    "concordante": "pelo menos 95% dos pares dentro da tolerância",
+    "divergente": "menos de 95% dos pares dentro da tolerância",
+    "sem_dados": "nenhum par comparável"
+  },
+  "validacao_externa": {
+    "fontes_avaliadas": [
+      "NOAA/NCEI Global Hourly (worldmet): sem PM2.5",
+      "OpenAQ v3: requer chave de API",
+      "INEA AQMIS público: dados horários de MP2,5"
+    ],
+    "fonte_primaria": "INEA AQMIS público (RJ)",
+    "agregacao_estacao": "média de médias diárias com >=18 horas válidas; ano com >=180 dias válidos",
+    "agregacao_municipio": "média das estações do município",
+    "metricas": ["vies", "mae", "rmse", "erro_max_abs", "ccc", "pearson", "spearman", "bland_altman"],
+    "observacao": "Comparação externa avalia a diferença entre o painel modelado e medições de estações; não é critério de concordância de extração."
+  }
+}

@@ -2,99 +2,95 @@
 # Rio de Janeiro state - official municipality registry
 #
 # Source: IBGE 2022 + SES-RJ health regions
-# 92 municipios, 9 macrorregioes de saude
+# 92 municípios, 9 macrorregioes de saúde
 
 # ---- RJ Municipality Registry ------------------------------------------------
 
 RJ_MUNICIPIOS <- data.frame(
   codigo_ibge = c(
-    330010, 330015, 330020, 330022, 330023, 330025, 330030, 330033,
-    330040, 330045, 330050, 330060, 330070, 330080, 330090, 330093,
-    330095, 330100, 330110, 330115, 330120, 330130, 330140, 330150,
-    330160, 330170, 330180, 330185, 330187, 330190, 330200, 330205,
-    330210, 330220, 330225, 330227, 330230, 330240, 330245, 330250,
-    330260, 330270, 330280, 330285, 330290, 330300, 330310, 330320,
-    330330, 330340, 330350, 330360, 330370, 330380, 330385, 330390,
-    330395, 330400, 330410, 330411, 330412, 330414, 330415, 330420,
-    330430, 330440, 330450, 330452, 330455, 330460, 330470, 330475,
-    330480, 330490, 330500, 330510, 330513, 330515, 330520, 330530,
-    330540, 330550, 330555, 330560, 330570, 330575, 330580, 330590,
-    330600, 330610, 330615, 330620
+    330010, 330015, 330020, 330022, 330023, 330025, 330030, 330040, 330045,
+    330050, 330060, 330070, 330080, 330090, 330093, 330095, 330100, 330110,
+    330115, 330120, 330130, 330140, 330150, 330160, 330170, 330180, 330185,
+    330187, 330190, 330200, 330205, 330210, 330220, 330225, 330227, 330230,
+    330240, 330245, 330250, 330260, 330270, 330280, 330285, 330290, 330300,
+    330310, 330320, 330330, 330340, 330350, 330360, 330370, 330380, 330385,
+    330390, 330395, 330400, 330410, 330411, 330412, 330414, 330415, 330420,
+    330430, 330440, 330450, 330452, 330455, 330460, 330470, 330475, 330480,
+    330490, 330500, 330510, 330513, 330515, 330520, 330530, 330540, 330550,
+    330555, 330560, 330570, 330575, 330580, 330590, 330600, 330610, 330615,
+    330620, 330630
   ),
   municipio = c(
-    "Angra dos Reis", "Aperibe", "Araruama", "Areal",
-    "Armacao dos Buzios", "Arraial do Cabo", "Barra do Pirai", "Italva",
-    "Barra Mansa", "Belford Roxo", "Bom Jardim", "Bom Jesus do Itabapoana",
-    "Cabo Frio", "Cachoeiras de Macacu", "Cambuci", "Campos dos Goytacazes",
-    "Cantagalo", "Carapebus", "Cardoso Moreira", "Carmo",
-    "Casimiro de Abreu", "Comendador Levy Gasparian", "Conceicao de Macabu", "Cordeiro",
-    "Duas Barras", "Duque de Caxias", "Engenheiro Paulo de Frontin", "Guapimirim",
-    "Iguaba Grande", "Itaborai", "Itaguai", "Itaocara",
-    "Itaperuna", "Itatiaia", "Japeri", "Laje do Muriae",
-    "Macae", "Macuco", "Mage", "Mangaratiba",
-    "Marica", "Mendes", "Mesquita", "Miguel Pereira",
-    "Miracema", "Natividade", "Nilopolis", "Niteroi",
-    "Nova Friburgo", "Nova Iguacu", "Paracambi", "Paraiba do Sul",
-    "Paraty", "Paty do Alferes", "Petropolis", "Pinheiral",
-    "Pirai", "Porciuncula", "Porto Real", "Quatis",
-    "Queimados", "Quissama", "Resende", "Rio Bonito",
-    "Rio Claro", "Rio das Flores", "Rio das Ostras", "Rio de Janeiro",
-    "Santa Maria Madalena", "Santo Antonio de Padua", "Sao Fidelis", "Sao Francisco de Itabapoana",
-    "Sao Goncalo", "Sao Joao da Barra", "Sao Joao de Meriti", "Sao Jose de Uba",
-    "Sao Jose do Vale do Rio Preto", "Sao Pedro da Aldeia", "Sao Sebastiao do Alto", "Sapucaia",
-    "Saquarema", "Seropedica", "Silva Jardim", "Sumidouro",
-    "Tangua", "Teresopolis", "Trajano de Moraes", "Tres Rios",
-    "Valenca", "Varre-Sai", "Vassouras", "Volta Redonda"
+    "Angra dos Reis", "Aperibe", "Araruama", "Areal", "Armacao dos Buzios",
+    "Arraial do Cabo", "Barra do Pirai", "Barra Mansa", "Belford Roxo",
+    "Bom Jardim", "Bom Jesus do Itabapoana", "Cabo Frio",
+    "Cachoeiras de Macacu", "Cambuci", "Carapebus",
+    "Comendador Levy Gasparian", "Campos dos Goytacazes", "Cantagalo",
+    "Cardoso Moreira", "Carmo", "Casimiro de Abreu", "Conceicao de Macabu",
+    "Cordeiro", "Duas Barras", "Duque de Caxias",
+    "Engenheiro Paulo de Frontin", "Guapimirim", "Iguaba Grande", "Itaborai",
+    "Itaguai", "Italva", "Itaocara", "Itaperuna", "Itatiaia", "Japeri",
+    "Laje do Muriae", "Macae", "Macuco", "Mage", "Mangaratiba", "Marica",
+    "Mendes", "Mesquita", "Miguel Pereira", "Miracema", "Natividade",
+    "Nilopolis", "Niteroi", "Nova Friburgo", "Nova Iguacu", "Paracambi",
+    "Paraiba do Sul", "Paraty", "Paty do Alferes", "Petropolis", "Pinheiral",
+    "Pirai", "Porciuncula", "Porto Real", "Quatis", "Queimados", "Quissama",
+    "Resende", "Rio Bonito", "Rio Claro", "Rio das Flores", "Rio das Ostras",
+    "Rio de Janeiro", "Santa Maria Madalena", "Santo Antonio de Padua",
+    "Sao Francisco de Itabapoana", "Sao Fidelis", "Sao Goncalo",
+    "Sao Joao da Barra", "Sao Joao de Meriti", "Sao Jose de Uba",
+    "Sao Jose do Vale do Rio Preto", "Sao Pedro da Aldeia",
+    "Sao Sebastiao do Alto", "Sapucaia", "Saquarema", "Seropedica",
+    "Silva Jardim", "Sumidouro", "Tangua", "Teresopolis", "Trajano de Moraes",
+    "Tres Rios", "Valenca", "Varre-Sai", "Vassouras", "Volta Redonda"
   ),
   macrorregiao_saude = c(
     "Baia da Ilha Grande", "Noroeste", "Baixada Litoranea", "Centro-Sul",
-    "Baixada Litoranea", "Baixada Litoranea", "Medio Paraiba", "Noroeste",
+    "Baixada Litoranea", "Baixada Litoranea", "Medio Paraiba",
     "Medio Paraiba", "Metropolitana I", "Serrana", "Noroeste",
     "Baixada Litoranea", "Metropolitana II", "Noroeste", "Norte",
-    "Serrana", "Norte", "Norte", "Serrana",
-    "Baixada Litoranea", "Centro-Sul", "Norte", "Serrana",
-    "Serrana", "Metropolitana I", "Centro-Sul", "Metropolitana II",
-    "Baixada Litoranea", "Metropolitana II", "Metropolitana I", "Noroeste",
-    "Noroeste", "Medio Paraiba", "Metropolitana I", "Noroeste",
-    "Norte", "Serrana", "Metropolitana I", "Metropolitana I",
-    "Metropolitana II", "Centro-Sul", "Metropolitana I", "Centro-Sul",
-    "Noroeste", "Noroeste", "Metropolitana I", "Metropolitana II",
-    "Serrana", "Metropolitana I", "Metropolitana I", "Centro-Sul",
-    "Baia da Ilha Grande", "Centro-Sul", "Serrana", "Medio Paraiba",
-    "Medio Paraiba", "Noroeste", "Medio Paraiba", "Medio Paraiba",
-    "Metropolitana I", "Norte", "Medio Paraiba", "Metropolitana II",
-    "Medio Paraiba", "Serrana", "Norte", "Metropolitana II",
-    "Serrana", "Noroeste", "Norte", "Norte",
-    "Metropolitana II", "Norte", "Metropolitana I", "Noroeste",
-    "Serrana", "Baixada Litoranea", "Serrana", "Centro-Sul",
-    "Baixada Litoranea", "Metropolitana I", "Baixada Litoranea", "Serrana",
-    "Metropolitana II", "Serrana", "Serrana", "Centro-Sul",
-    "Medio Paraiba", "Noroeste", "Centro-Sul", "Medio Paraiba"
+    "Centro-Sul", "Norte", "Serrana", "Norte", "Serrana", "Baixada Litoranea",
+    "Norte", "Serrana", "Serrana", "Metropolitana I", "Centro-Sul",
+    "Metropolitana II", "Baixada Litoranea", "Metropolitana II",
+    "Metropolitana I", "Noroeste", "Noroeste", "Noroeste", "Medio Paraiba",
+    "Metropolitana I", "Noroeste", "Norte", "Serrana", "Metropolitana I",
+    "Metropolitana I", "Metropolitana II", "Centro-Sul", "Metropolitana I",
+    "Centro-Sul", "Noroeste", "Noroeste", "Metropolitana I",
+    "Metropolitana II", "Serrana", "Metropolitana I", "Metropolitana I",
+    "Centro-Sul", "Baia da Ilha Grande", "Centro-Sul", "Serrana",
+    "Medio Paraiba", "Medio Paraiba", "Noroeste", "Medio Paraiba",
+    "Medio Paraiba", "Metropolitana I", "Norte", "Medio Paraiba",
+    "Metropolitana II", "Medio Paraiba", "Serrana", "Norte",
+    "Metropolitana II", "Serrana", "Noroeste", "Norte", "Norte",
+    "Metropolitana II", "Norte", "Metropolitana I", "Noroeste", "Serrana",
+    "Baixada Litoranea", "Serrana", "Centro-Sul", "Baixada Litoranea",
+    "Metropolitana I", "Baixada Litoranea", "Serrana", "Metropolitana II",
+    "Serrana", "Serrana", "Centro-Sul", "Medio Paraiba", "Noroeste",
+    "Centro-Sul", "Medio Paraiba"
   ),
   regiao_saude = c(
     "Baia da Ilha Grande", "Noroeste", "Baixada Litoranea", "Centro-Sul",
-    "Baixada Litoranea", "Baixada Litoranea", "Medio Paraiba", "Noroeste",
+    "Baixada Litoranea", "Baixada Litoranea", "Medio Paraiba",
     "Medio Paraiba", "Metropolitana I", "Serrana", "Noroeste",
     "Baixada Litoranea", "Metropolitana II", "Noroeste", "Norte",
-    "Serrana", "Norte", "Norte", "Serrana",
-    "Baixada Litoranea", "Centro-Sul", "Norte", "Serrana",
-    "Serrana", "Metropolitana I", "Centro-Sul", "Metropolitana II",
-    "Baixada Litoranea", "Metropolitana II", "Metropolitana I", "Noroeste",
-    "Noroeste", "Medio Paraiba", "Metropolitana I", "Noroeste",
-    "Norte", "Serrana", "Metropolitana I", "Metropolitana I",
-    "Metropolitana II", "Centro-Sul", "Metropolitana I", "Centro-Sul",
-    "Noroeste", "Noroeste", "Metropolitana I", "Metropolitana II",
-    "Serrana", "Metropolitana I", "Metropolitana I", "Centro-Sul",
-    "Baia da Ilha Grande", "Centro-Sul", "Serrana", "Medio Paraiba",
-    "Medio Paraiba", "Noroeste", "Medio Paraiba", "Medio Paraiba",
-    "Metropolitana I", "Norte", "Medio Paraiba", "Metropolitana II",
-    "Medio Paraiba", "Serrana", "Norte", "Metropolitana II",
-    "Serrana", "Noroeste", "Norte", "Norte",
-    "Metropolitana II", "Norte", "Metropolitana I", "Noroeste",
-    "Serrana", "Baixada Litoranea", "Serrana", "Centro-Sul",
-    "Baixada Litoranea", "Metropolitana I", "Baixada Litoranea", "Serrana",
-    "Metropolitana II", "Serrana", "Serrana", "Centro-Sul",
-    "Medio Paraiba", "Noroeste", "Centro-Sul", "Medio Paraiba"
+    "Centro-Sul", "Norte", "Serrana", "Norte", "Serrana", "Baixada Litoranea",
+    "Norte", "Serrana", "Serrana", "Metropolitana I", "Centro-Sul",
+    "Metropolitana II", "Baixada Litoranea", "Metropolitana II",
+    "Metropolitana I", "Noroeste", "Noroeste", "Noroeste", "Medio Paraiba",
+    "Metropolitana I", "Noroeste", "Norte", "Serrana", "Metropolitana I",
+    "Metropolitana I", "Metropolitana II", "Centro-Sul", "Metropolitana I",
+    "Centro-Sul", "Noroeste", "Noroeste", "Metropolitana I",
+    "Metropolitana II", "Serrana", "Metropolitana I", "Metropolitana I",
+    "Centro-Sul", "Baia da Ilha Grande", "Centro-Sul", "Serrana",
+    "Medio Paraiba", "Medio Paraiba", "Noroeste", "Medio Paraiba",
+    "Medio Paraiba", "Metropolitana I", "Norte", "Medio Paraiba",
+    "Metropolitana II", "Medio Paraiba", "Serrana", "Norte",
+    "Metropolitana II", "Serrana", "Noroeste", "Norte", "Norte",
+    "Metropolitana II", "Norte", "Metropolitana I", "Noroeste", "Serrana",
+    "Baixada Litoranea", "Serrana", "Centro-Sul", "Baixada Litoranea",
+    "Metropolitana I", "Baixada Litoranea", "Serrana", "Metropolitana II",
+    "Serrana", "Serrana", "Centro-Sul", "Medio Paraiba", "Noroeste",
+    "Centro-Sul", "Medio Paraiba"
   ),
   stringsAsFactors = FALSE
 )
@@ -309,6 +305,14 @@ vigiar_validar_rj <- function(dados, col_muni = NULL) {
 vigiar_baixar_rj <- function(tabela, strategy = c("auto", "direct", "year"), ...) {
   strategy <- match.arg(strategy)
 
+  # When the table has a UF column, filter RJ on the server. This avoids the
+  # API row-cap truncation that affects year-partitioned downloads and returns
+  # all available years without transferring the whole country table.
+  if (!is.na(.vigiar_coluna_uf(tabela))) {
+    dados <- vigiar_baixar(tabela, filtro_uf = "RJ", ...)
+    return(tibble::as_tibble(.vigiar_filtrar_rj(dados)))
+  }
+
   # For small tables: direct download works fine
   tabelas_pequenas <- c(
     "df_muni", "df_mes", "df_ano", "pop",
@@ -349,7 +353,7 @@ vigiar_baixar_rj <- function(tabela, strategy = c("auto", "direct", "year"), ...
   colunas_essenciais <- switch(tabela,
     df_anual = c("muni", "UF", "ano", "Media_pm25"),
     df_mensal = c("muni", "UF", "ano", "mes", "pm25"),
-    df_dias = c("ID_MUNI", "mes", "ano", "n_dias"),
+    df_dias = c("ID_MUNI", "mes", "ano", "n_dias_oms"),
     df_dias_conama = c("ID_MUNI", "mes", "ano", "n_dias_conama"),
     NULL
   )
@@ -382,7 +386,10 @@ vigiar_baixar_rj <- function(tabela, strategy = c("auto", "direct", "year"), ...
 #' Filter data frame to RJ municipalities
 #' @keywords internal
 .vigiar_filtrar_rj <- function(dados) {
-  col_muni <- intersect(c("cod_municipio", "muni", "id_muni", "ID_MUNI", "MUN_COD"), names(dados))[1]
+  col_muni <- intersect(
+    c("cod_municipio", "muni", "id_muni", "ID_MUNI", "MUN_COD", "cod_mun"),
+    names(dados)
+  )[1]
   col_uf <- intersect(c("sigla_uf", "UF", "UF_SIGLA"), names(dados))[1]
 
   if (!is.na(col_muni)) {
@@ -408,4 +415,116 @@ vigiar_baixar_rj <- function(tabela, strategy = c("auto", "direct", "year"), ...
   }
 
   dados
+}
+
+# ---- Campos dos Goytacazes (initial focus) -----------------------------------
+
+#' IBGE code of Campos dos Goytacazes
+#'
+#' Returns the 6-digit IBGE code used by the VIGIAR tables for the
+#' municipality of Campos dos Goytacazes, Rio de Janeiro.
+#'
+#' @return An integer scalar (330100L).
+#' @examples
+#' vigiar_campos_codigo()
+#' @export
+vigiar_campos_codigo <- function() {
+  330100L
+}
+
+# -- Internal: municipality column lookup --------------------------------------
+
+.vigiar_coluna_uf <- function(tabela = NULL) {
+  candidatos <- c("UF", "sigla_uf", "UF_SIGLA", "uf")
+  tem_esquema <- !is.null(tabela) && !is.null(.vigiar_env$esquema) &&
+    tabela %in% names(.vigiar_env$esquema)
+  nomes <- if (tem_esquema) {
+    names(.vigiar_env$esquema[[tabela]])
+  } else {
+    character(0)
+  }
+  hit <- intersect(candidatos, nomes)
+  if (length(hit) == 0L) NA_character_ else hit[1L]
+}
+
+.vigiar_coluna_municipio <- function(tabela = NULL) {
+  candidatos <- c(
+    "cod_municipio", "muni", "ID_MUNI", "MUN_COD", "cod_mun",
+    "codigo_ibge", "Code"
+  )
+  tem_esquema <- !is.null(tabela) && !is.null(.vigiar_env$esquema) &&
+    tabela %in% names(.vigiar_env$esquema)
+  nomes <- if (tem_esquema) {
+    names(.vigiar_env$esquema[[tabela]])
+  } else if (!is.null(tabela)) {
+    character(0)
+  } else {
+    character(0)
+  }
+  hit <- intersect(candidatos, nomes)
+  if (length(hit) == 0L) NA_character_ else hit[1L]
+}
+
+#' Filter data to a single municipality
+#'
+#' Keeps rows whose municipality code equals `codigo_municipio`. This filter
+#' is applied after the table download; it does not change the acquisition
+#' mechanism and does not silently alter the data.
+#'
+#' @param dados A data frame with a municipality code column.
+#' @param codigo_municipio IBGE municipality code (6 digits).
+#' @param nome Optional municipality label used in messages.
+#' @return A tibble with rows for the requested municipality.
+#' @examples
+#' dados <- data.frame(muni = c(330100L, 330455L), ano = 2022L)
+#' vigiar_filtrar_municipio(dados, 330100L, "Campos dos Goytacazes")
+#' @export
+vigiar_filtrar_municipio <- function(dados, codigo_municipio, nome = NULL) {
+  if (!is.data.frame(dados)) {
+    stop("'dados' deve ser um data.frame.")
+  }
+  checkmate::assert_integerish(codigo_municipio, lower = 110001, upper = 530010, len = 1)
+  col_muni <- intersect(
+    c(
+      "cod_municipio", "muni", "id_muni", "ID_MUNI", "MUN_COD",
+      "cod_mun", "codigo_ibge"
+    ),
+    names(dados)
+  )[1]
+  if (is.na(col_muni)) {
+    stop("Coluna de codigo de municipio nao encontrada.")
+  }
+  n_antes <- nrow(dados)
+  dados <- dados[as.integer(dados[[col_muni]]) == as.integer(codigo_municipio), , drop = FALSE]
+  rotulo <- nome %||% as.character(codigo_municipio)
+  message(sprintf(
+    "Filtro %s (%s): %d -> %d linhas.",
+    rotulo, col_muni, n_antes, nrow(dados)
+  ))
+  tibble::as_tibble(dados)
+}
+
+#' Download VIGIAR data for Campos dos Goytacazes
+#'
+#' Shortcut that downloads a table and filters it to the municipality of
+#' Campos dos Goytacazes (IBGE code 330100). This is the initial focus of
+#' the package. The filter is applied after the table download, and the
+#' result keeps the same columns returned by the source.
+#'
+#' @param tabela Table name.
+#' @param ... Additional arguments passed to \code{vigiar_baixar()}.
+#' @return A tibble with Campos dos Goytacazes rows, obtained with a
+#'   server-side filter by IBGE code (330100).
+#' @examples
+#' \dontrun{
+#' dados <- vigiar_baixar_campos("df_anual")
+#' }
+#' @export
+vigiar_baixar_campos <- function(tabela, ...) {
+  dados <- vigiar_baixar(
+    tabela,
+    filtro_municipio = vigiar_campos_codigo(),
+    ...
+  )
+  vigiar_filtrar_municipio(dados, vigiar_campos_codigo(), "Campos dos Goytacazes")
 }

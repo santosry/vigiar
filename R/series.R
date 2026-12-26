@@ -1,5 +1,5 @@
 # Package: vigiar
-# Time series helpers (descriptive only -- no DLNM, GAM, or causal models)
+# Time séries helpers (descriptive only -- no DLNM, GAM, or causal models)
 #
 # These functions aggregate VIGIAR data along the time dimension
 # and compute simple descriptive statistics.  They do NOT fit models.
@@ -7,7 +7,7 @@
 #' Aggregate VIGIAR data along the time dimension
 #'
 #' Groups data by time variables (ano, mes) and optional spatial
-#' variables (UF, municipio, regiao) and computes descriptive
+#' variables (UF, município, região) and computes descriptive
 #' summaries of key numeric columns.
 #'
 #' @param dados A processed VIGIAR tibble (or any data frame with

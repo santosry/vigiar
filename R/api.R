@@ -14,7 +14,8 @@
 #' @return A nested list ready for JSON serialisation.
 #' @keywords internal
 .vigiar_construir_query <- function(tabela, colunas = NULL, ordenar_por = NULL,
-                                    limite = NULL, modelo_id, direcao = 1L) {
+                                    limite = NULL, modelo_id, direcao = 1L,
+                                    where = NULL) {
   if (is.null(colunas)) {
     colunas <- names(.vigiar_env$esquema[[tabela]])
   }
@@ -64,6 +65,10 @@
   } else {
     # Default: request up to 50K rows (API caps at ~30K)
     query_cmd$SemanticQueryDataShapeCommand$Query$Top <- 50000L
+  }
+
+  if (!is.null(where)) {
+    query_cmd$SemanticQueryDataShapeCommand$Query$Where <- where
   }
 
   list(

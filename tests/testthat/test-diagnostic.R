@@ -71,7 +71,7 @@ test_that("vigiar_diagnosticar_serie works on partial data (10 municipalities)",
   dados <- .make_pm25_data()
   diag <- vigiar_diagnosticar_serie(dados, escopo = "rj")
   expect_s3_class(diag, "vigiar_diagnostic")
-  # 10 municipalities = ~10.8% -> should be 'problema' (not ok, not critico)
+  # 10 municipalities = ~10.8% -> should be 'problema' (not ok, not crítico)
   expect_equal(diag$severidade, "problema")
   expect_true(length(diag$resultados) > 0)
 })

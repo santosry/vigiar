@@ -1,6 +1,6 @@
 # vigiar: testes offline para o prerequisito de vigiar_status()
 #
-# Em pipelines nao interativos, vigiar_baixar() deve exigir que o schema ao
+# Em pipelines não interativos, vigiar_baixar() deve exigir que o schema ao
 # vivo tenha sido validado por vigiar_status() antes do download.
 
 library(testthat)

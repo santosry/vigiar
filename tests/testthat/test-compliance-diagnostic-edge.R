@@ -1,9 +1,9 @@
 # vigiar: casos de borda para cobertura de branch em diagnostic.R e compliance.R
 #
 # A classificacao de severidade, a deteccao de outliers e os perfis de
-# compliance sao a logica de maior valor cientifico do pacote. Estes testes
+# compliance são a lógica de maior valor científico do pacote. Estes testes
 # exercitam explicitamente os casos de borda em que a cobertura de branch
-# importa para qualquer inferencia posterior.
+# importa para qualquer inferência posterior.
 
 library(testthat)
 library(vigiar)
@@ -25,7 +25,7 @@ test_that("serie com um unico ponto e diagnosticada como cobertura critica", {
 
   expect_s3_class(diag, "vigiar_diagnostic")
   expect_equal(diag$metricas$n_municipios, 1)
-  # 1/92 municipios => branch de cobertura pct < 5 => critico
+  # 1/92 municípios => branch de cobertura pct < 5 => crítico
   expect_equal(diag$severidade, "critico")
 })
 
@@ -43,7 +43,7 @@ test_that("serie com variancia zero nao produz NaN nas metricas de PM2.5", {
   expect_equal(diag$metricas$pm25_dp, 0)
   expect_equal(diag$metricas$pm25_min, 15)
   expect_equal(diag$metricas$pm25_max, 15)
-  # valores identicos => nenhuma quebra de serie
+  # valores identicos => nenhuma quebra de série
   expect_equal(diag$metricas$n_quebras_serie, 0)
 })
 
@@ -58,10 +58,10 @@ test_that("municipios fora do cadastro IBGE de 92 municipios do RJ sao sinalizad
 
   diag <- vigiar_diagnosticar_serie(dados, escopo = "rj")
 
-  # codigos validos no intervalo nacional, mas fora do cadastro RJ => problema
+  # códigos validos no intervalo nacional, mas fora do cadastro RJ => problema
   problemas <- vapply(diag$resultados, function(x) x$severidade == "problema", logical(1))
   expect_true(any(problemas))
-  # cobertura RJ: 0 dos 92 municipios => branch critico
+  # cobertura RJ: 0 dos 92 municípios => branch crítico
   expect_equal(diag$metricas$rj_presentes, 0)
   expect_equal(diag$severidade, "critico")
 })

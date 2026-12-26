@@ -86,3 +86,16 @@ test_that(".vigiar_executar_query decompresses gzip payloads", {
   res <- .vigiar_executar_query(.vigiar_fake_sessao(), list(), timeout = 5)
   expect_true("results" %in% names(res))
 })
+
+
+test_that(".vigiar_construir_query includes Where clause when supplied", {
+  where <- list(list(Condition = list(Comparison = list(ComparisonKind = 0L))))
+  q <- .vigiar_construir_query(
+    tabela = "df_anual",
+    colunas = c("ano", "muni"),
+    modelo_id = 1L,
+    where = where
+  )
+  cmd <- q$queries[[1]]$Query$Commands[[1]]$SemanticQueryDataShapeCommand
+  expect_equal(cmd$Query$Where, where)
+})

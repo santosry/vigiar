@@ -1,0 +1,268 @@
+---
+title: "Validation and Agreement with the Original VIGIAR Panel"
+author: "Ryan Santos"
+date: "2026-12-21"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Validation and Agreement with the Original VIGIAR Panel}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Why validate the acquisition?
+
+The **vigiar** package retrieves data from the public VIGIAR dashboard hosted
+on Power BI. That access path is not a contractual public API: the dashboard
+layout, table names, column names, types and endpoint behaviour can change
+without notice. Validation therefore has two goals:
+
+1. show that the data recovered by the package reproduce what is displayed in
+   the official dashboard (agreement);
+2. detect structural or semantic changes in the source before they silently
+   compromise a time séries or an analysis (stability).
+
+Validation is not the same as “the download worked”. Agreement must be evaluated
+against an **independent reference** obtained directly from the panel, never
+against data extracted by the package itself.
+
+## The three dimensions of validation
+
+| Dimension | Question | Functions |
+|-----------|----------|-----------|
+| Structural | Are the expected tables, columns, types, keys and records present and internally consistent? | `vigiar_auditar()`, `vigiar_diagnosticar_serie()`, `vigiar_esquema_verificar()`, `vigiar_estabilidade_fonte()` |
+| Numerical agreement | Do package values match the values displayed in the panel? | `vigiar_concordancia()` |
+| Reproducibility | Do repeated extractions/processing steps produce the same result? | `vigiar_avaliar_reprodutibilidade()`, `vigiar_snapshot()`, `vigiar_checksum()` |
+
+The consolidated report `vigiar_validacao_completa()` combines the three
+dimensions plus completeness and geographic/temporal consistency. Components
+that were not actually tested are reported as **Não avaliado** and are never
+treated as approved.
+
+## Building an independent reference
+
+The reference bank must contain, for every observation:
+
+- indicator name;
+- municipality (IBGE code and name);
+- reference period (year and, when applicable, month);
+- value displayed in the panel;
+- value recovered by the package (optional at collection time);
+- consultation date;
+- filters used in the panel;
+- numerical precision/tolerance of the displayed value;
+- source description;
+- documentary evidence of the consultation.
+
+Use `vigiar_referencia_modelo()` as a starting point and validate the table with
+`vigiar_referencia_validar()`. When the reference is exported from the panel,
+preserve the original file with `vigiar_referencia_salvar()`, which stores the
+file under `evidencias/` and records its SHA-256 hash in a manifest. Independent
+double entry can be checked with `vigiar_referencia_conferir()`.
+
+```{r, eval = FALSE}
+library(vigiar)
+
+ref <- vigiar_referencia_modelo()
+# Preencha as linhas com valores obtidos DIRETAMENTE no painel VIGIAR.
+# ref <- tibble::add_row(ref, ...)
+
+validacao_ref <- vigiar_referencia_validar(ref)
+validacao_ref
+
+vigiar_referencia_salvar(
+  ref,
+  "data-raw/reference/referencia_2026-12.csv",
+  arquivos_evidencia = "exportacao_painel_2026-12.csv"
+)
+```
+
+Never generate reference values from the package itself. A useful test of
+independence is to export the panel table, close the session and only then run
+the package retrieval.
+
+## Comparing package values with the reference
+
+`vigiar_concordancia()` pairs package and panel rows by key columns
+(municipality, year and optionally month). The tolerance must be defined a
+priori from the precision displayed in the panel (for example `0.1` for a
+one-decimal display). For numerical indicators it reports:
+
+- exact agreement (`concordancia_exata_pct`);
+- absolute difference metrics: mean bias, MAE, RMSE, maximum and median absolute
+  error;
+- relative error only where mathematically applicable (non-zero panel value);
+- percentage of observations within the tolerance (`concordancia_pct`);
+- Lin's concordance correlation coefficient (CCC);
+- Pearson and Spearman correlations, **for description only** — correlation is
+  not used as a substitute for agreement;
+- Bland–Altman 95% limits of agreement when the number of paired observations
+  is sufficient;
+- optional agreement of classification above/below reference thresholds
+  (percent agreement with Wilson confidence intervals and Cohen's kappa);
+- optional sensitivity analysis across alternative tolerances;
+- optional non-parametric bootstrap confidence intervals for bias, MAE, RMSE,
+  CCC, percentage within tolerance and threshold agreement/kappa
+  (`n_bootstrap`, `conf_level`, `seed`).
+
+For categorical indicators, the function reports exact agreement and Cohen's
+kappa instead of numerical error metrics.
+
+```{r, eval = FALSE}
+library(vigiar)
+
+vigiar_conectar()
+dados_pkg <- process_pm25(vigiar_baixar_rj("df_anual"), tipo = "anual")
+referencia <- vigiar_referencia_ler("data-raw/reference/referencia_2026-12.csv")
+
+conc <- vigiar_concordancia(
+  pacote = dados_pkg,
+  painel = referencia,
+  chaves = c("cod_municipio", "ano"),
+  col_valor_painel = "valor_painel",
+  tolerancia = 0.1,
+  limiares = c(5, 15, 25),
+  tolerancias = c(0.01, 0.1, 0.5, 1),
+  n_bootstrap = 10000L,
+  seed = 20261221L
+)
+conc
+conc$bootstrap$metricas
+```
+
+The status is based on the pre-specified tolerance:
+
+- `identico`: every paired observation is within the tolerance;
+- `concordante`: at least 95% of pairs are within the tolerance;
+- `divergente`: fewer than 95% of pairs are within the tolerance;
+- `sem_dados`: there are no comparable pairs.
+
+The `comparacao` and `divergencias` tables list the paired values, the error
+and the divergent observations, allowing inspection of municipality/year
+patterns. `vigiar_registrar_historico()` appends each comparison to a CSV audit
+trail.
+
+## Frozen protocol
+
+`vigiar_protocolo_concordancia()` loads the versioned protocol
+(`inst/extdata/protocolo_concordancia.json`) with tables, keys, tolerances,
+bootstrap settings, seed, exclusion rules and status rules, and returns its
+SHA-256 checksum. New comparisons should use this protocol before looking at
+the results.
+
+## External comparison
+
+`data-raw/reference/validacao_externa_inea.R` retrieves hourly PM2.5 from the
+public INEA AQMIS service, aggregates daily/annual station means and compares
+them with the VIGIAR reference bank. NOAA/NCEI (`worldmet`) and OpenAQ were
+also tested; NOAA ISD has no PM2.5 and OpenAQ v3 requires an API key. This
+external comparison evaluates the difference between modelled panel estimates
+and station measurements; it is not a criterion for extraction concordance.
+
+## Reproducibility
+
+Reproducibility is assessed separately from agreement:
+
+- `vigiar_avaliar_reprodutibilidade()` repeats the same processing function and
+  checks whether SHA-256 checksums are identical, whether metadata attributes
+  are preserved and whether an optional snapshot is intact and coherent with
+  the data;
+- `vigiar_snapshot()` records provenance (R version, package version, platform,
+  parameters, creation time) and a checksum; `vigiar_verificar_snapshot()`
+  detects later corruption;
+- `vigiar_esquema_lock()` / `vigiar_esquema_verificar()` freeze and compare the
+  panel schema, including column type changes;
+- `vigiar_estabilidade_fonte()` classifies source events into structural
+  change, content change, temporary unavailability, communication failure and
+  semantic change, and states whether previous extractions may be compromised.
+
+A change in the panel's content may be legitimate (a new year or a correction
+by the Ministry), whereas a failure of the acquisition mechanism is not. The
+report distinguishes the event category; content changes are flagged for review
+rather than automatically blamed on the package.
+
+```{r, eval = FALSE}
+repro <- vigiar_avaliar_reprodutibilidade(
+  dados_pkg,
+  processador = function(x) process_pm25(x, tipo = "anual"),
+  n_repeticoes = 3
+)
+repro
+
+estab <- vigiar_estabilidade_fonte(
+  lock = "vigiar_schema_lock.json",
+  status = vigiar_status()
+)
+estab
+```
+
+## Continuous schema monitoring
+
+`vigiar_monitorar_esquema()` compares the current schema with all historical
+locks in a directory, consolidates events and alerts and flags changes that may
+compromise previous extractions. The scheduled workflow
+`.github/workflows/validacao-online.yaml` runs this monitoring and multi-session
+online repeatability checks weekly.
+
+## Consolidated validation report
+
+```{r, eval = FALSE}
+val <- vigiar_validacao_completa(
+  dados = dados_pkg,
+  escopo = "rj",
+  referencia = referencia,
+  processador = function(x) process_pm25(x, tipo = "anual"),
+  tolerancia = 0.1,
+  limiares = c(5, 15, 25),
+  saida_html = "relatorio_validacao.html",
+  saida_dir = "resultados_validacao"
+)
+val
+```
+
+The report includes execution date, package version, source identification,
+structural integrity, completeness, geographic and temporal consistency,
+agreement results, reproducibility results, identified problems and
+limitations. It distinguishes **Aprovado**, **Aprovado com ressalvas**,
+**Reprovado** and **Não avaliado**. HTML tables and CSV/JSON files can be
+exported for supplementary material.
+
+## Offline demonstration
+
+The following example uses the synthetic sample bundled with the package only
+to illustrate the mechanics; it is not a validation against the real panel.
+
+```{r}
+library(vigiar)
+
+ref_sintetica <- as.data.frame(pm25_rj_sample)
+conc_sintetica <- vigiar_concordancia(
+  pm25_rj_sample,
+  ref_sintetica,
+  chaves = c("cod_municipio", "ano"),
+  tolerancia = 0.01,
+  tolerancias = c(0.01, 0.1, 0.5)
+)
+conc_sintetica
+```
+
+## Methodological limitations
+
+- The VIGIAR endpoint is a public Power BI "Publish to Web" mechanism, not a
+  documented contractual API; changes can occur without notice.
+- PM2.5 values in VIGIAR are modelled estimates, not direct measurements from
+  ground monitoring stations. Agreement with the panel only shows that the
+  package reproduces the panel; it does not validate the panel against
+  monitors.
+- The package provides aggregated municipality/period data. Ecological
+  associations must not be interpreted as causal individual-level effects.
+- Concordance can only be assessed where an independent reference is available;
+  absent reference coverage is reported as **Não avaliado**, not approved.
+- The reference must be exported with documented filters and display precision;
+  rounding differences should be handled by an a priori tolerance.

@@ -3,7 +3,7 @@
 #
 # Implements a comprehensive diagnostic system that inspects
 # temporal series of PM2.5 data and reports issues with severity
-# levels: ok, aviso, problema, critico.
+# levels: ok, aviso, problema, crítico.
 #
 # Design principle: the package distrusts data before trusting it.
 
@@ -122,7 +122,7 @@ vigiar_diagnosticar_serie <- function(dados,
   # ---- 5. Duplicate detection ----
   diag <- vigiar_checar_duplicatas(diag, dados, col_muni, col_ano, col_mes)
 
-  # ---- 6. Series break detection ----
+  # ---- 6. Séries break detection ----
   diag <- vigiar_checar_quebra_serie(diag, dados, col_muni, col_ano, col_pm25)
 
   # ---- 7. Classify alerts ----
@@ -701,7 +701,7 @@ vigiar_checar_quebra_serie <- function(diag, dados, col_muni,
 #' Classify overall alert level
 #'
 #' Aggregates all diagnostic findings into a final severity
-#' classification: ok, aviso, problema, or critico.
+#' classification: ok, aviso, problema, or crítico.
 #'
 #' @param diag A vigiar_diagnostic object.
 #' @return The modified diagnostic object with \code{severidade} set.

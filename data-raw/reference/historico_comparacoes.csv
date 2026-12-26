@@ -1,0 +1,7 @@
+"data_execucao","vigiar_version","tipo_resultado","n_comparaveis","mae","rmse","vies","concordancia_pct","status","checksum_dados"
+"2026-12-21 13:01:46","0.7.2","concordancia",184,1.76622002047976e-14,2.3878605588188e-14,1.32744057292138e-15,100,"identico",NA
+"2026-12-21 13:01:46","0.7.2","validacao_completa",184,NA,NA,NA,NA,"Aprovado | concordancia=Aprovado | reprodutibilidade=Aprovado","dc936633dbc50f385dc2a5f1ca627250764f2ae7138e35d8bca6f5fa04ebe305"
+"2026-12-21 14:23:23","0.7.2","concordancia",184,1.76622002047976e-14,2.3878605588188e-14,1.32744057292138e-15,100,"identico",NA
+"2026-12-21 14:23:23","0.7.2","validacao_completa",184,NA,NA,NA,NA,"Aprovado | concordancia=Aprovado | reprodutibilidade=Aprovado","dc936633dbc50f385dc2a5f1ca627250764f2ae7138e35d8bca6f5fa04ebe305"
+"2026-12-21 14:59:13","0.8.0","concordancia",184,1.76622002047976e-14,2.3878605588188e-14,1.32744057292138e-15,100,"identico",NA
+"2026-12-21 14:59:13","0.8.0","validacao_completa",184,NA,NA,NA,NA,"Aprovado | concordancia=Aprovado | reprodutibilidade=Aprovado","dc936633dbc50f385dc2a5f1ca627250764f2ae7138e35d8bca6f5fa04ebe305"

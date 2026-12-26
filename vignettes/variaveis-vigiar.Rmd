@@ -1,10 +1,10 @@
 ---
-title: "Variaveis VIGIAR - Dicionario de Dados"
+title: "Variáveis VIGIAR - Dicionario de Dados"
 author: "Ryan Santos"
 date: "2026-06-20"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Variaveis VIGIAR - Dicionario de Dados}
+  %\VignetteIndexEntry{Variáveis VIGIAR - Dicionario de Dados}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

@@ -1,0 +1,8 @@
+"componente","status","detalhes","n_comparaveis"
+"integridade_estrutural","Aprovado","Schema e unidades OK (1472 linhas, 7 colunas, 0 duplicadas).",NA
+"completude","Aprovado","0 valores ausentes (0.00% dos campos).",NA
+"consistencia_geografica","Aprovado","92/92 municipios do RJ presentes; 1472 codigos IBGE validos.",NA
+"consistencia_temporal","Aprovado","Faixa de anos: 2010-2025.",NA
+"concordancia","Aprovado","n=184; vies=0.0000; MAE=0.0000; RMSE=0.0000; concordancia=100.00% (tolerancia=0.1); status=identico",184
+"reprodutibilidade","Aprovado","status=reproduzivel; 3 repeticoes; checksums identicos=sim",NA
+"estabilidade_fonte","Aprovado","status=estavel; 0 evento(s); compromete extracoes anteriores=nao",NA

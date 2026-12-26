@@ -1,0 +1,7 @@
+* checking for file '../DESCRIPTION' ... OK
+* preparing 'vigiar':
+* checking DESCRIPTION meta-information ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building 'vigiar_0.8.0.tar.gz'
+

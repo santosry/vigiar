@@ -1,0 +1,20 @@
+campo,tipo,obrigatorio,descricao
+id_referencia,character,sim,Identificador unico da observacao de referencia
+indicador,character,sim,Nome do indicador (ex.: pm25_media_anual)
+tabela_vigiar,character,nao,Tabela de origem no painel (ex.: df_anual)
+cod_municipio,integer,sim,Codigo IBGE do municipio
+municipio,character,nao,Nome do municipio
+ano,integer,sim,Ano de referencia
+mes,integer,nao,Mes de referencia (1-12) quando aplicavel
+valor_painel,numeric,sim,Valor apresentado no painel VIGIAR
+valor_pacote,numeric,nao,Valor recuperado pelo pacote (preenchido na comparacao)
+data_consulta,character,sim,Data da consulta ao painel (ISO 8601)
+filtros,character,sim,Filtros aplicados no painel (ex.: UF=RJ; ano=2022)
+precisao_numerica,numeric,sim,Precisao/tolerancia absoluta da apresentacao do painel
+fonte_referencia,character,sim,Descricao da fonte (ex.: exportacao oficial do painel)
+evidencia_documental,character,sim,Caminho/identificador da evidencia preservada
+conferente_1,character,nao,Identificador do primeiro conferente
+conferente_2,character,nao,Identificador do segundo conferente
+valor_conferencia_1,numeric,nao,Valor da primeira conferencia independente
+valor_conferencia_2,numeric,nao,Valor da segunda conferencia independente
+observacoes,character,nao,Observacoes sobre a obtencao ou discrepancias

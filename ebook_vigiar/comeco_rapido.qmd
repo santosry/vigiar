@@ -1,4 +1,4 @@
-# Começo rápido {#comeco-rapido}
+# Começo rápido {#comeco-rápido}
 
 ```{r}
 #| include: false
@@ -22,14 +22,14 @@ capítulos quando precisar de mais profundidade.
 
 Você só precisa de duas coisas:
 
-1. **R** ≥ 4.1.0 e o pacote instalado — veja [Instalação](instalacao.qmd).
+1. **R** ≥ 4.1.0 e o pacote instalado — veja [Instalação](instalação.qmd).
 2. **Conexão com a internet** para acessar o dashboard VIGIAR.
 
 Confirme que a instalação está ok:
 
 ```{r}
 #| eval: false
-packageVersion("vigiar")        # deve mostrar 0.7.2 ou superior
+packageVersion("vigiar")        # deve mostrar 0.8.0 ou superior
 library(vigiar)
 ```
 
@@ -46,7 +46,10 @@ library(dplyr)
 # 1. Conectar ao dashboard
 vigiar_conectar()
 
-# 2. Baixar os dados do Rio de Janeiro
+# 2. Baixar primeiro os dados de Campos dos Goytacazes
+pm25_campos <- vigiar_baixar_campos("df_anual")
+
+# 2b. Baixar todos os municípios do Rio de Janeiro
 pm25 <- vigiar_baixar_rj("df_anual")
 
 # 3. Processar e padronizar
@@ -76,23 +79,23 @@ vigiar_desconectar()
 
 | Passo | Função | O que faz | Capítulo |
 |-------|--------|-----------|----------|
-| 1 | `vigiar_conectar()` | Abre a sessão com o dashboard Power BI e carrega o esquema. | [Conexão](conexao.qmd) |
-| 2 | `vigiar_baixar_rj("df_anual")` | Baixa a tabela de PM~2.5~ anual do RJ com estratégia particionada. | [Download](download.qmd) e [Rio de Janeiro](rio_de_janeiro.qmd) |
+| 1 | `vigiar_conectar()` | Abre a sessão com o dashboard Power BI e carrega o esquema. | [Conexão](conexão.qmd) |
+| 2 | `vigiar_baixar_campos("df_anual")` / `vigiar_baixar_rj("df_anual")` | Baixa PM~2.5~ anual de Campos ou de todo o RJ com filtro no servidor. | [Download](download.qmd), [Rio de Janeiro](rio_de_janeiro.qmd) e [Campos](campos.qmd) |
 | 3 | `process_pm25(..., tipo = "anual")` | Padroniza colunas, corrige tipos e adiciona classes S3. | [Processamento](processamento.qmd) |
-| 4 | `vigiar_diagnosticar_serie()` | Avalia quebras de série, duplicatas, ausentes e cobertura. | [Diagnóstico](diagnostico.qmd) |
+| 4 | `vigiar_diagnosticar_serie()` | Avalia quebras de série, duplicatas, ausentes e cobertura. | [Diagnóstico](diagnóstico.qmd) |
 | 5 | `vigiar_serie_temporal()` | Agrega os dados em uma série temporal pronta para análise. | [Exemplos práticos](exemplos_praticos.qmd) |
 | 6 | `vigiar_auditar()` | Gera auditoria completa com checksum SHA256. | [Auditoria](auditoria.qmd) |
 | 7 | `vigiar_snapshot()` / `vigiar_salvar_snapshot()` | Congela os dados com metadados de proveniência. | [Reprodutibilidade](cache_reprodutibilidade.qmd) |
-| 8 | `vigiar_desconectar()` | Encerra a sessão de forma limpa. | [Conexão](conexao.qmd) |
+| 8 | `vigiar_desconectar()` | Encerra a sessão de forma limpa. | [Conexão](conexão.qmd) |
 
 ## O que observar no diagnóstico
 
 O relatório de diagnóstico classifica cada verificação com uma severidade:
 
-- ✅ `ok` — pode prosseguir.
-- ⚠️ `aviso` — documente a ressalva.
-- 🔴 `problema` — investigue antes de usar.
-- 🚫 `crítico` — não use os dados sem correção.
+- `ok`: pode prosseguir.
+- `aviso`: documente a ressalva.
+- `problema`: investigue antes de usar.
+- `crítico`: não use os dados sem correção.
 
 Se o relatório apontar `problema` ou `crítico`, pare e investigue. Essa é a
 regra de ouro do pacote: **desconfie dos dados antes de analisá-los**.
@@ -141,15 +144,16 @@ vigiar_desconectar()
 
 Agora que você tem o mapa geral, siga a ordem sugerida do e-book:
 
-1. [Instalação](instalacao.qmd) — configure o ambiente corretamente.
-2. [Conexão](conexao.qmd) — entenda o que acontece por trás da sessão.
+1. [Instalação](instalação.qmd) — configure o ambiente corretamente.
+2. [Conexão](conexão.qmd) — entenda o que acontece por trás da sessão.
 3. [Exploração](exploracao.qmd) — conheça o esquema de dados e o dicionário.
 4. [Download](download.qmd) — domine as estratégias de download.
-5. [Rio de Janeiro](rio_de_janeiro.qmd) — use os recursos específicos do RJ.
+5. [Rio de Janeiro](rio_de_janeiro.qmd) — use os recursos para os 92 municípios do RJ.
+6. [Campos dos Goytacazes](campos.qmd) — veja o foco inicial e o filtro municipal.
 6. [Processamento](processamento.qmd) — padronize os dados.
-7. [Validação](validacao.qmd) — valide antes de analisar.
-8. [Diagnóstico](diagnostico.qmd) — avalie a qualidade das séries.
+7. [Validação](validação.qmd) — valide antes de analisar.
+8. [Diagnóstico](diagnóstico.qmd) — avalie a qualidade das séries.
 9. [Auditoria](auditoria.qmd) — audite e comprove a integridade.
 10. [Cache e Reprodutibilidade](cache_reprodutibilidade.qmd) — congele os dados.
-11. [Exportação](exportacao.qmd) — exporte em CSV, RDS, Parquet e JSON.
+11. [Exportação](exportação.qmd) — exporte em CSV, RDS, Parquet e JSON.
 12. [Exemplos práticos](exemplos_praticos.qmd) — veja análises completas passo a passo.

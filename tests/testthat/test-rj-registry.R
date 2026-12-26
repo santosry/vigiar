@@ -14,7 +14,8 @@ test_that("vigiar_rj_municipios returns the 92 official municipalities", {
   expect_true(all(nzchar(muni$municipio)))
 
   # Internal range must be derived from the registry, never hard-coded.
-  expect_equal(range(muni$codigo_ibge), c(330010L, 330620L))
+  expect_equal(range(muni$codigo_ibge), c(330010L, 330630L))
+  expect_equal(muni$municipio[muni$codigo_ibge == 330100L], "Campos dos Goytacazes")
 })
 
 test_that("vigiar_rj_macrorregioes and regioes_saude are sorted and unique", {
@@ -137,4 +138,42 @@ test_that("vigiar_baixar_rj year strategy merges ACS/DESC and deduplicates", {
   res <- suppressMessages(vigiar_baixar_rj("df_anual", strategy = "year"))
   expect_true(nrow(res) >= 1L)
   expect_false(anyDuplicated(res) > 0)
+})
+
+
+test_that("Campos dos Goytacazes helpers use the official IBGE code", {
+  expect_equal(vigiar_campos_codigo(), 330100L)
+
+  dados <- data.frame(
+    muni = c(330100L, 330455L, 330170L),
+    ano = c(2022L, 2022L, 2022L),
+    valor = c(9.0, 12.0, 21.0)
+  )
+  expect_message(
+    res <- vigiar_filtrar_municipio(dados, 330100L, "Campos dos Goytacazes"),
+    "Filtro Campos"
+  )
+  expect_equal(nrow(res), 1L)
+  expect_equal(res$muni, 330100L)
+  expect_equal(res$valor, 9.0)
+
+  expect_error(vigiar_filtrar_municipio(1:3, 330100L), "data.frame")
+  expect_error(vigiar_filtrar_municipio(data.frame(x = 1), 330100L), "municipio")
+  expect_error(vigiar_filtrar_municipio(dados, "abc"), "codigo_municipio")
+})
+
+test_that("vigiar_baixar_campos applies the server-side municipality filter", {
+  .vigiar_local_reset()
+  captured <- new.env(parent = emptyenv())
+  local_mocked_bindings(
+    vigiar_baixar = function(tabela, ..., filtro_municipio = NULL) {
+      captured$filtro <- filtro_municipio
+      data.frame(muni = c(330100L, 330455L), ano = 2022L, valor = c(1, 2))
+    },
+    .package = "vigiar"
+  )
+  res <- suppressMessages(vigiar_baixar_campos("df_anual"))
+  expect_equal(captured$filtro, 330100L)
+  expect_equal(nrow(res), 1L)
+  expect_equal(res$muni, 330100L)
 })

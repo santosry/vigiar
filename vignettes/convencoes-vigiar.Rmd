@@ -1,10 +1,10 @@
 ---
-title: "Convencoes VIGIAR - Padronização de Variáveis"
+title: "Convenções VIGIAR - Padronização de Variáveis"
 author: "Ryan Santos"
 date: "2026-06-20"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Convencoes VIGIAR}
+  %\VignetteIndexEntry{Convenções VIGIAR}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

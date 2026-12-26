@@ -31,7 +31,7 @@ Este apêndice consolida as tabelas de referência do pacote **vigiar**.
 
 | Tabela | Descrição | Principais colunas |
 |--------|-----------|-------------------|
-| `df_muni` | Cadastro de municípios | REGIAO, UF_SIGLA, UF_COD, MUN_NOME, LAT, LON |
+| `df_muni` | Cadastro de municípios | REGIÃO, UF_SIGLA, UF_COD, MUN_NOME, LAT, LON |
 
 ### Indicadores de Saúde
 
@@ -48,7 +48,7 @@ Este apêndice consolida as tabelas de referência do pacote **vigiar**.
 | Tabela | Descrição | Principais colunas |
 |--------|-----------|-------------------|
 | `df_indoor` | Exposição combustíveis sólidos | Code, Ano, comb_sol, pop_exposta |
-| `df_indoor_desfecho` | Desfechos saúde indoor | Code, State.x, Ano, parametro, sexo |
+| `df_indoor_desfecho` | Desfechos saúde indoor | Code, State.x, Ano, parâmetro, sexo |
 
 ### Metadados e Auxiliares
 
@@ -97,7 +97,7 @@ Este apêndice consolida as tabelas de referência do pacote **vigiar**.
 O estado do Rio de Janeiro (UF 33) compreende os códigos IBGE de município no intervalo:
 
 ```
-330010 (Angra dos Reis) a 330620 (Vassouras)
+330010 (Angra dos Reis) a 330630 (Volta Redonda)
 ```
 
 Total: 92 municípios.

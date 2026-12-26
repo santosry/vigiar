@@ -11,7 +11,9 @@ vigiar_baixar(
   limite = NULL,
   timeout = 120,
   uf = "RJ",
-  direcao = c("asc", "desc")
+  direcao = c("asc", "desc"),
+  filtro_municipio = NULL,
+  filtro_uf = NULL
 )
 }
 \arguments{
@@ -28,6 +30,15 @@ vigiar_baixar(
 \item{uf}{UF filter. Filters data client-side. Use \code{NULL} for no filter. Default \code{"RJ"}.}
 
 \item{direcao}{Sort direction: \code{"asc"} (ascending) or \code{"desc"} (descending).}
+
+\item{filtro_municipio}{Optional IBGE municipality code (6 digits) applied
+as a server-side filter in the Power BI query. This avoids downloading the
+whole country table when only one municipality (for example Campos dos
+Goytacazes, code 330100) is needed.}
+
+\item{filtro_uf}{Optional UF code (for example \code{"RJ"}) applied as a
+server-side filter when the table has a UF column. This avoids downloading
+the whole country table for statewide analyses.}
 }
 \value{
 A \code{\link[tibble:tibble]{tibble::tibble()}} with the downloaded data.

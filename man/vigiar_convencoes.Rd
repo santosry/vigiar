@@ -8,7 +8,7 @@ vigiar_convencoes()
 }
 \description{
 Opens the online conventions page (equivalent to microdatasus
-"Convencoes SIH-RD").
+"Convenções SIH-RD").
 }
 \examples{
 \dontrun{

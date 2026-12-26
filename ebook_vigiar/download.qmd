@@ -37,8 +37,10 @@ vigiar_baixar(
   ordenar_por = NULL,          # Coluna para ordenação
   limite      = NULL,          # Número máximo de linhas
   timeout     = 120,           # Timeout HTTP em segundos
-  uf          = "RJ",          # Filtro por UF (NULL = sem filtro)
-  direcao     = c("asc", "desc")  # Direção da ordenação
+  uf          = "RJ",          # Filtro local por UF (NULL = sem filtro)
+  direcao     = c("asc", "desc"), # Direção da ordenação
+  filtro_municipio = NULL,     # Filtro municipal no servidor (ex.: 330100)
+  filtro_uf        = NULL      # Filtro de UF no servidor (ex.: "RJ")
 )
 ```
 
@@ -142,27 +144,41 @@ pm25 <- vigiar_baixar_com_cache("df_anual")
 vigiar_cache_info()
 
 # Limpar cache
-vigiar_limpar_cache(dias = 7)     # Remove cache > 7 dias
-vigiar_limpar_cache(tabela = "df_anual")  # Remove tabela específica
+vigiar_limpar_cache(max_age = 7 * 86400)  # Remove cache com mais de 7 dias
+vigiar_limpar_cache(tabelas = "df_anual")  # Remove tabela específica
 ```
 
-## Download específico para o Rio de Janeiro
+## Download de Campos dos Goytacazes
 
-Para o estado do Rio de Janeiro, o pacote oferece uma função otimizada:
+O foco inicial do pacote é o município de Campos dos Goytacazes (IBGE 330100):
 
 ```{r}
 #| eval: false
-# Download otimizado para RJ (estratégia ASC+DESC particionada)
+# Filtro municipal no servidor: baixa apenas Campos dos Goytacazes
+pm25_campos <- vigiar_baixar_campos("df_anual")
+dias_campos <- vigiar_baixar_campos("df_dias")
+pop_campos  <- vigiar_baixar_campos("pop")
+saude_campos <- vigiar_baixar_campos("tb_muni")
+```
+
+O filtro é aplicado na consulta Power BI por meio de `filtro_municipio`, sem
+transferir a tabela completa do Brasil.
+
+## Download específico para o Rio de Janeiro
+
+Para tabelas com coluna de UF, `vigiar_baixar_rj()` aplica filtro de UF no
+servidor e recupera todos os anos disponíveis:
+
+```{r}
+#| eval: false
+# Download do RJ com filtro de UF no servidor
 pm25_rj <- vigiar_baixar_rj("df_anual")
 ```
 
-A estratégia `vigiar_baixar_rj()` usa uma abordagem de **download particionado**:
-
-1. Baixa os dados em ordem ASC (crescente) — pega o início do range
-2. Baixa os dados em ordem DESC (decrescente) — pega o final do range
-3. Combina os resultados e remove duplicatas
-
-Isso contorna o limite de ~30 mil linhas da API (ver [Limitações metodológicas](intro.qmd)).
+O filtro de UF evita o truncamento pelo limite de linhas da API e evita
+lacunas de anos que ocorriam na estratégia anterior de partição ASC+DESC.
+Para tabelas sem coluna de UF, o pacote mantém as estratégias direta e por
+ano.
 
 ## Estimando o tamanho dos dados
 

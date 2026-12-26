@@ -1,9 +1,9 @@
 ---
-title: "Uso Responsavel dos Dados VIGIAR"
+title: "Uso Responsável dos Dados VIGIAR"
 author: "Ryan Santos"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Uso Responsavel dos Dados}
+  %\VignetteIndexEntry{Uso Responsável dos Dados}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

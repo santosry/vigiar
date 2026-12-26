@@ -4,14 +4,14 @@
 \name{vigiar-package}
 \alias{vigiar}
 \alias{vigiar-package}
-\title{vigiar: VIGIAR Environmental Health Data for Rio de Janeiro}
+\title{vigiar: Environmental Health Data from the VIGIAR Dashboard in R}
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 
 O pacote \strong{vigiar} baixa, processa, valida e diagnostica dados de
-vigilancia em saude ambiental do dashboard VIGIAR do Ministerio da
-Saude, com foco no estado do Rio de Janeiro. Consulte
-\code{vigiar_lifecycle()} para ver o status individual de cada funcao.
+vigilância em saúde ambiental do dashboard VIGIAR do Ministério da
+Saúde, com foco no estado do Rio de Janeiro. Consulte
+\code{vigiar_lifecycle()} para ver o status individual de cada função.
 }
 \seealso{
 Useful links:

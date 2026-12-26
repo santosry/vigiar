@@ -2,7 +2,6 @@
 ^\.Rproj\.user$
 ^README\.md$
 ^LICENSE\.md$
-^cran-comments\.md$
 ^CITATION\.cff$
 ^_pkgdown\.yml$
 ^pkgdown$
@@ -17,11 +16,15 @@
 ^ebook_vigiar$
 ^microdatasus_reference$
 ^\.lintr$
-^AI_USE_DECLARATION\.md$
-^CODE_OF_CONDUCT\.md$
-^CONTRIBUTING\.md$
-^SECURITY\.md$
 ^codemeta\.json$
 ^data-raw$
 ^doc$
 ^Meta$
+^cobertura\.xml$
+^coverage\.html$
+^lib$
+^documentos$
+^referencias$
+^dist$
+^tmp_
+^\.tmp_

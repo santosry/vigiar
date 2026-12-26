@@ -1,10 +1,10 @@
 ---
-title: "Introducao ao pacote vigiar"
+title: "Introdução ao pacote vigiar"
 author: "Ryan Santos"
 date: "2026-06-20"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Introducao ao pacote vigiar}
+  %\VignetteIndexEntry{Introdução ao pacote vigiar}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

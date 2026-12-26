@@ -1,0 +1,45 @@
+name: validacao-online
+
+on:
+  schedule:
+    # Validação online semanal: esquema, repetibilidade em sessões novas e
+    # alertas de eventos que comprometem extrações anteriores.
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validacao-online-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validacao-online:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      NOT_CRAN: true
+      VIGIAR_SAIDA_DIR: saida_online
+      VIGIAR_REPETICOES: '5'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          extra-packages: |
+            local::.
+          needs: check
+
+      - name: Validar online, monitorar esquema e repetibilidade
+        run: Rscript data-raw/reference/validar_online_ci.R
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: validacao-online-${{ github.run_id }}
+          path: saida_online

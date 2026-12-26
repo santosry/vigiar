@@ -4,9 +4,17 @@ S3method(print,vigiar_audit)
 S3method(print,vigiar_audit_list)
 S3method(print,vigiar_client)
 S3method(print,vigiar_compliance)
+S3method(print,vigiar_concordancia)
+S3method(print,vigiar_conferencia)
 S3method(print,vigiar_diagnostic)
+S3method(print,vigiar_estabilidade_fonte)
+S3method(print,vigiar_monitoramento_esquema)
+S3method(print,vigiar_protocolo)
+S3method(print,vigiar_referencia_validacao)
+S3method(print,vigiar_reprodutibilidade)
 S3method(print,vigiar_snapshot)
 S3method(print,vigiar_tbl)
+S3method(print,vigiar_validacao)
 S3method(summary,vigiar_diagnostic)
 S3method(summary,vigiar_tbl)
 S3method(vigiar_resumo,default)
@@ -28,7 +36,9 @@ export(validate.vigiar_tbl)
 export(vigiar_agregar_tempo)
 export(vigiar_auditar)
 export(vigiar_auditar_tudo)
+export(vigiar_avaliar_reprodutibilidade)
 export(vigiar_baixar)
+export(vigiar_baixar_campos)
 export(vigiar_baixar_com_cache)
 export(vigiar_baixar_principais)
 export(vigiar_baixar_rj)
@@ -37,6 +47,7 @@ export(vigiar_benchmark)
 export(vigiar_benchmark_tabelas)
 export(vigiar_cache_dir)
 export(vigiar_cache_info)
+export(vigiar_campos_codigo)
 export(vigiar_carregar_snapshot)
 export(vigiar_checar_cobertura_espacial)
 export(vigiar_checar_cobertura_temporal)
@@ -51,6 +62,7 @@ export(vigiar_client)
 export(vigiar_comparar_schema)
 export(vigiar_comparar_snapshots)
 export(vigiar_compliance_check)
+export(vigiar_concordancia)
 export(vigiar_conectar)
 export(vigiar_convencoes)
 export(vigiar_desconectar)
@@ -62,11 +74,13 @@ export(vigiar_esquema)
 export(vigiar_esquema_carregar_lock)
 export(vigiar_esquema_lock)
 export(vigiar_esquema_verificar)
+export(vigiar_estabilidade_fonte)
 export(vigiar_exportar_auditoria)
 export(vigiar_exportar_csv)
 export(vigiar_exportar_log)
 export(vigiar_exportar_parquet)
 export(vigiar_exportar_rds)
+export(vigiar_filtrar_municipio)
 export(vigiar_health_check)
 export(vigiar_historico_downloads)
 export(vigiar_info)
@@ -74,7 +88,15 @@ export(vigiar_lifecycle)
 export(vigiar_limpar_cache)
 export(vigiar_limpar_log)
 export(vigiar_log)
+export(vigiar_monitorar_esquema)
 export(vigiar_padronizar_colunas)
+export(vigiar_protocolo_concordancia)
+export(vigiar_referencia_conferir)
+export(vigiar_referencia_ler)
+export(vigiar_referencia_modelo)
+export(vigiar_referencia_salvar)
+export(vigiar_referencia_validar)
+export(vigiar_registrar_historico)
 export(vigiar_relatorio_diagnostico)
 export(vigiar_resumo)
 export(vigiar_resumo_downloads)
@@ -98,6 +120,9 @@ export(vigiar_status)
 export(vigiar_tabelas)
 export(vigiar_tabelas_documentadas)
 export(vigiar_tendencia_descritiva)
+export(vigiar_tolerancia_indicador)
+export(vigiar_tolerancias_indicadores)
+export(vigiar_validacao_completa)
 export(vigiar_validar_datas)
 export(vigiar_validar_dicionario)
 export(vigiar_validar_ibge)
@@ -107,58 +132,72 @@ export(vigiar_variaveis)
 export(vigiar_variaveis_nao_documentadas)
 export(vigiar_variaveis_orfas)
 export(vigiar_verificar_snapshot)
-importFrom(checkmate,assert_character)
-importFrom(checkmate,assert_choice)
-importFrom(checkmate,assert_flag)
-importFrom(checkmate,assert_integerish)
-importFrom(checkmate,assert_number)
-importFrom(checkmate,assert_numeric)
-importFrom(checkmate,assert_string)
-importFrom(checkmate,assert_subset)
-importFrom(cli,cli_alert_danger)
-importFrom(cli,cli_alert_info)
-importFrom(cli,cli_alert_success)
-importFrom(cli,cli_alert_warning)
-importFrom(cli,cli_h1)
-importFrom(cli,cli_h2)
-importFrom(cli,cli_progress_step)
-importFrom(cli,cli_rule)
-importFrom(cli,cli_text)
-importFrom(cli,col_cyan)
-importFrom(cli,col_green)
-importFrom(cli,col_red)
-importFrom(cli,col_yellow)
-importFrom(dplyr,across)
-importFrom(dplyr,all_of)
-importFrom(dplyr,count)
-importFrom(dplyr,filter)
-importFrom(dplyr,group_by)
-importFrom(dplyr,left_join)
-importFrom(dplyr,mutate)
-importFrom(dplyr,n_distinct)
-importFrom(dplyr,summarise)
-importFrom(httr2,req_body_raw)
-importFrom(httr2,req_headers)
-importFrom(httr2,req_method)
-importFrom(httr2,req_perform)
-importFrom(httr2,req_timeout)
-importFrom(httr2,req_user_agent)
-importFrom(httr2,request)
-importFrom(httr2,resp_body_raw)
-importFrom(httr2,resp_body_string)
-importFrom(httr2,resp_headers)
-importFrom(jsonlite,fromJSON)
-importFrom(jsonlite,toJSON)
-importFrom(jsonlite,write_json)
+importFrom(checkmate,
+  assert_character,
+  assert_choice,
+  assert_flag,
+  assert_integerish,
+  assert_number,
+  assert_numeric,
+  assert_string,
+  assert_subset
+)
+importFrom(cli,
+  cli_alert_danger,
+  cli_alert_info,
+  cli_alert_success,
+  cli_alert_warning,
+  cli_h1,
+  cli_h2,
+  cli_progress_step,
+  cli_rule,
+  cli_text,
+  col_cyan,
+  col_green,
+  col_red,
+  col_yellow
+)
+importFrom(dplyr,
+  across,
+  all_of,
+  count,
+  filter,
+  group_by,
+  left_join,
+  mutate,
+  n_distinct,
+  summarise
+)
+importFrom(httr2,
+  req_body_raw,
+  req_headers,
+  req_method,
+  req_perform,
+  req_timeout,
+  req_user_agent,
+  request,
+  resp_body_raw,
+  resp_body_string,
+  resp_headers
+)
+importFrom(jsonlite,
+  fromJSON,
+  toJSON,
+  write_json
+)
 importFrom(openssl,sha256)
 importFrom(rlang,.data)
-importFrom(stats,median)
-importFrom(stats,quantile)
-importFrom(stats,sd)
+importFrom(stats,
+  median,
+  quantile,
+  sd
+)
 importFrom(tibble,as_tibble)
-importFrom(utils,browseURL)
-importFrom(utils,globalVariables)
-importFrom(utils,head)
-importFrom(utils,packageVersion)
-importFrom(utils,read.csv)
-importFrom(utils,write.csv)
+importFrom(utils,
+  browseURL,
+  globalVariables,
+  head,
+  packageVersion,
+  read.csv,
+  write.csv
+)

@@ -30,7 +30,7 @@ A tibble with grouping columns and summary columns.
 }
 \description{
 Groups data by time variables (ano, mes) and optional spatial
-variables (UF, municipio, regiao) and computes descriptive
+variables (UF, município, região) and computes descriptive
 summaries of key numeric columns.
 }
 \examples{

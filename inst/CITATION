@@ -7,11 +7,11 @@ bibentry(
                          email = "ryan.paulo@gsuite.iff.edu.br",
                          comment = c(ORCID = "0009-0005-6770-2001"))),
   year       = "2026",
-  note       = "R package version 0.7.2, https://github.com/santosry/vigiar",
+  note       = "R package version 0.8.0, https://github.com/santosry/vigiar",
   textVersion = paste(
     "Ryan Santos (2026).",
     "vigiar: VIGIAR Environmental Health Data for Rio de Janeiro.",
-    "R package version 0.7.2.",
+    "R package version 0.8.0.",
     "https://github.com/santosry/vigiar"
   )
 )

@@ -1,0 +1,123 @@
+---
+title: "Aplicação em Epidemiologia Ambiental"
+author: "Ryan Santos"
+date: "2026-12-21"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Aplicação em Epidemiologia Ambiental}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+Este exemplo demonstra um fluxo analítico **descritivo** em epidemiologia
+ambiental com o pacote `vigiar`. O objetivo é mostrar como adquirir, validar,
+auditar e resumir os indicadores disponíveis no VIGIAR para os municípios do
+Rio de Janeiro. O código não atribui causalidade a associações ecológicas.
+
+## 1. Aquisição e processamento
+
+```{r}
+library(vigiar)
+library(dplyr)
+
+vigiar_conectar()
+
+# Tabelas principais
+pm25 <- process_pm25(vigiar_baixar_rj("df_anual"), tipo = "anual")
+muni <- process_municipios(vigiar_baixar_rj("df_muni"))
+pop <- process_populacao_exposta(vigiar_baixar_rj("pop"))
+dias <- process_pm25(vigiar_baixar_rj("df_dias"), tipo = "dias")
+```
+
+## 2. Validação e qualidade
+
+```{r}
+vigiar_checar_dados(pm25, tabela = "df_anual")
+audit <- vigiar_auditar(pm25, tabela = "df_anual")
+diag <- vigiar_diagnosticar_serie(pm25, escopo = "rj")
+diag$severidade
+
+val <- vigiar_validacao_completa(
+  pm25,
+  escopo = "rj",
+  processador = function(x) process_pm25(x, tipo = "anual")
+)
+val
+```
+
+## 3. Série temporal e indicadores descritivos
+
+```{r}
+# Série estadual (média, desvio-padrão, mínimo e máximo por ano)
+serie_rj <- vigiar_serie_temporal(pm25, nivel = "nacional")
+
+# Tendência anual descritiva (variação ano a ano e média móvel)
+tendencia <- vigiar_tendencia_descritiva(pm25)
+
+# Agregação por macrorregião de saúde
+pm25_macro <- pm25 |>
+  left_join(vigiar_rj_municipios(), by = "cod_municipio") |>
+  group_by(ano, macrorregiao) |>
+  summarise(
+    n_municipios = n_distinct(cod_municipio),
+    pm25_medio = mean(pm25_media_anual, na.rm = TRUE),
+    pm25_dp = sd(pm25_media_anual, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+## 4. Tabelas e visualizações
+
+```{r}
+# Tabela de municípios acima do limiar anual da OMS (15 ug/m3)
+acima_oms <- pm25 |>
+  filter(ano == max(ano), pm25_media_anual > 15) |>
+  arrange(desc(pm25_media_anual)) |>
+  select(cod_municipio, sigla_uf, ano, pm25_media_anual, pm25_categoria)
+
+# Tabela de população exposta por faixa de concentração
+pop_exposta <- pop |>
+  group_by(ano, categoria) |>
+  summarise(populacao = sum(populacao_exposta, na.rm = TRUE), .groups = "drop")
+
+# Visualização simples (sem dependências adicionais)
+plot(
+  serie_rj$ano, serie_rj$pm25_media_anual,
+  type = "b", pch = 19,
+  xlab = "Ano", ylab = "PM2.5 medio (ug/m3)",
+  main = "PM2.5 medio anual - Rio de Janeiro"
+)
+abline(h = 15, lty = 2, col = "red")
+
+vigiar_desconectar()
+```
+
+## 5. Limitações epidemiológicas
+
+- Os valores de PM2.5 do VIGIAR são estimativas modeladas (por exemplo,
+  satélite/modelagem), não medições diretas de estações de monitoramento.
+- Os dados são agregados por município e período; não permitem inferência
+  individual nem conclusão causal a partir de associações ecológicas.
+- A cobertura espacial e temporal pode variar; ausências devem ser reportadas
+  com o diagnóstico e a auditoria.
+- Indicadores de saúde são estimativas populacionais com incerteza própria.
+- O endpoint do painel é público, mas não contratual; mudanças de esquema
+  devem ser monitoradas com `vigiar_estabilidade_fonte()`.
+
+## 6. Demonstração offline
+
+```{r, eval = TRUE}
+library(vigiar)
+
+# Dados sinteticos incluidos no pacote (nao representam o painel real)
+serie_exemplo <- vigiar_agregar_tempo(pm25_rj_sample, agregar_por = "ano")
+serie_exemplo
+```

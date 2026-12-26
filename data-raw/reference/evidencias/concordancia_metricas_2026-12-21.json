@@ -1,0 +1,102 @@
+{
+  "data": "2026-12-21",
+  "vigiar_version": "0.8.0",
+  "checksum_dados": "dc936633dbc50f385dc2a5f1ca627250764f2ae7138e35d8bca6f5fa04ebe305",
+  "protocolo_sha256": "36a6155186337ca55651ff8da2c72dc37b971d0b1585f231170c5bc2021c1dbd",
+  "n_comparaveis": 184,
+  "tolerancia": 0.1,
+  "status": "identico",
+  "metricas": {
+    "tipo": "numerico",
+    "n_comparaveis": 184,
+    "n_exatos": 12,
+    "n_dentro_tolerancia": 184,
+    "concordancia_exata_pct": 6.5217,
+    "concordancia_pct": 100,
+    "vies": 1.3274e-15,
+    "mae": 1.7662e-14,
+    "rmse": 2.3879e-14,
+    "erro_max_abs": 4.9738e-14,
+    "erro_mediano_abs": 1.2434e-14,
+    "erro_relativo_medio_pct": 1.1842e-13,
+    "erro_relativo_mediano_pct": 8.1716e-14,
+    "n_erro_relativo_na": 0,
+    "correlacao_pearson": 1,
+    "correlacao_spearman": 1,
+    "ccc": 1,
+    "kappa": "NA",
+    "ic95_bland_altman": [-4.553e-14, 4.8185e-14]
+  },
+  "bootstrap": [
+    {
+      "metrica": "vies",
+      "estimativa": 1.3274e-15,
+      "ic95_inferior": -2.1482e-15,
+      "ic95_superior": 4.7596e-15,
+      "n_reamostragens": 10000,
+      "n_validos": 10000
+    },
+    {
+      "metrica": "mae",
+      "estimativa": 1.7662e-14,
+      "ic95_inferior": 1.536e-14,
+      "ic95_superior": 2.0023e-14,
+      "n_reamostragens": 10000,
+      "n_validos": 10000
+    },
+    {
+      "metrica": "rmse",
+      "estimativa": 2.3879e-14,
+      "ic95_inferior": 2.1521e-14,
+      "ic95_superior": 2.6107e-14,
+      "n_reamostragens": 10000,
+      "n_validos": 10000
+    },
+    {
+      "metrica": "ccc",
+      "estimativa": 1,
+      "ic95_inferior": 1,
+      "ic95_superior": 1,
+      "n_reamostragens": 10000,
+      "n_validos": 10000
+    },
+    {
+      "metrica": "concordancia_pct",
+      "estimativa": 100,
+      "ic95_inferior": 100,
+      "ic95_superior": 100,
+      "n_reamostragens": 10000,
+      "n_validos": 10000
+    }
+  ],
+  "classificacao": [
+    {
+      "limiar": 5,
+      "n_acima_pacote": 184,
+      "n_acima_painel": 184,
+      "acordo_pct": 100,
+      "acordo_ic95_inferior": 97.9549,
+      "acordo_ic95_superior": 100
+    },
+    {
+      "limiar": 15,
+      "n_acima_pacote": 79,
+      "n_acima_painel": 79,
+      "acordo_pct": 100,
+      "acordo_ic95_inferior": 97.9549,
+      "acordo_ic95_superior": 100,
+      "kappa": 1,
+      "kappa_ic95_inferior": 1,
+      "kappa_ic95_superior": 1
+    },
+    {
+      "limiar": 25,
+      "n_acima_pacote": 0,
+      "n_acima_painel": 0,
+      "acordo_pct": 100,
+      "acordo_ic95_inferior": 97.9549,
+      "acordo_ic95_superior": 100
+    }
+  ],
+  "n_divergencias": 0
+}

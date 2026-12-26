@@ -53,7 +53,7 @@ versionado em `.github/coverage-baseline.json`. O build falha se:
 2. qualquer arquivo de `R/` cair abaixo do seu piso individual.
 
 Os pisos são recalculados a cada ganho real de cobertura e nunca abaixados sem
-justificativa. O CI publica um relatório HTML e um arquivo **Cobertura XML**
+justificativa. O CI pública um relatório HTML e um arquivo **Cobertura XML**
 como artefatos, e envia o resultado para o [Codecov](https://codecov.io/gh/santosry/vigiar).
 
 ```{r}

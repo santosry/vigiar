@@ -1,0 +1,91 @@
+"cod_municipio","indicador","desfecho","ano","estimativa","ic_inferior","ic_superior"
+330100,"Número estimado de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2017-2019",0,0,0
+330100,"Número estimado de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2011-2013",0,0,1
+330100,"Número estimado de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2014-2016",1,0,1
+330100,"Número estimado de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2020-2022",1,0,1
+330100,"Número estimado de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2023-2025",1,0,1
+330100,"Número estimado de óbitos atribuíveis","Câncer de Pulmão","2011-2013",3,2,4
+330100,"Número estimado de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2023-2025",5,4,7
+330100,"Número estimado de óbitos atribuíveis","Câncer de Pulmão","2014-2016",6,4,8
+330100,"Número estimado de óbitos atribuíveis","Câncer de Pulmão","2023-2025",6,4,8
+330100,"Número estimado de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2011-2013",6,4,8
+330100,"Número estimado de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2017-2019",6,4,8
+330100,"Número estimado de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2014-2016",7,5,9
+330100,"Número estimado de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2020-2022",7,5,9
+330100,"Número estimado de óbitos atribuíveis","Câncer de Pulmão","2017-2019",7,5,10
+330100,"Número estimado de óbitos atribuíveis","Câncer de Pulmão","2020-2022",8,6,11
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Respiratório","2011-2013",25,8,44
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Respiratório","2017-2019",38,12,65
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Respiratório","2014-2016",39,12,67
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Respiratório","2020-2022",54,17,92
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Respiratório","2023-2025",57,18,99
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Circulatório","2011-2013",57,47,71
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Circulatório","2017-2019",75,62,94
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Circulatório","2014-2016",78,64,97
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Circulatório","2023-2025",97,80,121
+330100,"Número estimado de óbitos atribuíveis","Doenças do Aparelho Circulatório","2020-2022",124,103,155
+330100,"Número estimado de óbitos atribuíveis","Mortalidade Geral","2011-2013",130,99,146
+330100,"Número estimado de óbitos atribuíveis","Mortalidade Geral","2014-2016",202,153,226
+330100,"Número estimado de óbitos atribuíveis","Mortalidade Geral","2017-2019",205,155,229
+330100,"Número estimado de óbitos atribuíveis","Mortalidade Geral","2023-2025",246,186,275
+330100,"Número estimado de óbitos atribuíveis","Mortalidade Geral","2020-2022",348,264,389
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Infecção das Vias Aéreas Inferiores","2017-2019",0.3,0.2,0.4
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Infecção das Vias Aéreas Inferiores","2011-2013",0.4,0.2,0.6
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Câncer de Pulmão","2011-2013",0.4,0.3,0.5
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Infecção das Vias Aéreas Inferiores","2020-2022",0.5,0.3,0.8
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doença Pulmonar Obstrutiva Crônica","2023-2025",0.5,0.4,0.7
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Câncer de Pulmão","2023-2025",0.6,0.4,0.8
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doença Pulmonar Obstrutiva Crônica","2017-2019",0.6,0.4,0.8
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doença Pulmonar Obstrutiva Crônica","2011-2013",0.6,0.4,0.9
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Infecção das Vias Aéreas Inferiores","2014-2016",0.7,0.4,1
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Infecção das Vias Aéreas Inferiores","2023-2025",0.7,0.4,1.1
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Câncer de Pulmão","2014-2016",0.7,0.5,0.9
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doença Pulmonar Obstrutiva Crônica","2020-2022",0.7,0.5,0.9
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doença Pulmonar Obstrutiva Crônica","2014-2016",0.7,0.5,1
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Câncer de Pulmão","2017-2019",0.8,0.5,1
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Câncer de Pulmão","2020-2022",0.8,0.6,1.1
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Respiratório","2011-2013",3.4,1.1,5.8
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Respiratório","2017-2019",4.5,1.4,7.8
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Respiratório","2014-2016",4.9,1.5,8.5
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Respiratório","2020-2022",6.2,1.9,10.6
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Respiratório","2023-2025",6.3,2,10.9
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Circulatório","2011-2013",7.6,6.3,9.5
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Circulatório","2017-2019",9,7.5,11.3
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Circulatório","2014-2016",9.8,8.1,12.3
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Circulatório","2023-2025",10.7,8.8,13.3
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Doenças do Aparelho Circulatório","2020-2022",14.3,11.8,17.8
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Mortalidade Geral","2011-2013",17.4,13.2,19.5
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Mortalidade Geral","2017-2019",24.5,18.6,27.4
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Mortalidade Geral","2014-2016",25.5,19.3,28.5
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Mortalidade Geral","2023-2025",27.1,20.6,30.3
+330100,"Número estimado de óbitos atribuíveis por 100.000 habitantes","Mortalidade Geral","2020-2022",40,30.4,44.8
+330100,"Proporção estimada de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2011-2013",1.38,0.78,2.2
+330100,"Proporção estimada de óbitos atribuíveis","Mortalidade Geral","2011-2013",1.43,1.09,1.6
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Respiratório","2011-2013",1.77,0.55,3.06
+330100,"Proporção estimada de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2017-2019",1.87,1.06,2.97
+330100,"Proporção estimada de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2011-2013",1.91,1.32,2.56
+330100,"Proporção estimada de óbitos atribuíveis","Mortalidade Geral","2017-2019",1.94,1.48,2.18
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Circulatório","2011-2013",1.94,1.6,2.43
+330100,"Proporção estimada de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2014-2016",2.03,1.15,3.23
+330100,"Proporção estimada de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2023-2025",2.08,1.18,3.31
+330100,"Proporção estimada de óbitos atribuíveis","Mortalidade Geral","2014-2016",2.12,1.61,2.37
+330100,"Proporção estimada de óbitos atribuíveis","Mortalidade Geral","2023-2025",2.17,1.65,2.43
+330100,"Proporção estimada de óbitos atribuíveis","Câncer de Pulmão","2011-2013",2.18,1.51,2.91
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Respiratório","2017-2019",2.4,0.75,4.14
+330100,"Proporção estimada de óbitos atribuíveis","Infecção das Vias Aéreas Inferiores","2020-2022",2.5,1.43,3.96
+330100,"Proporção estimada de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2017-2019",2.57,1.78,3.43
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Respiratório","2014-2016",2.62,0.82,4.5
+330100,"Proporção estimada de óbitos atribuíveis","Mortalidade Geral","2020-2022",2.62,1.99,2.93
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Circulatório","2017-2019",2.63,2.18,3.29
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Respiratório","2023-2025",2.68,0.84,4.61
+330100,"Proporção estimada de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2014-2016",2.8,1.94,3.73
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Circulatório","2014-2016",2.86,2.37,3.58
+330100,"Proporção estimada de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2023-2025",2.87,1.99,3.82
+330100,"Proporção estimada de óbitos atribuíveis","Câncer de Pulmão","2017-2019",2.92,2.02,3.89
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Circulatório","2023-2025",2.93,2.43,3.67
+330100,"Proporção estimada de óbitos atribuíveis","Câncer de Pulmão","2014-2016",3.17,2.2,4.23
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Respiratório","2020-2022",3.23,1.01,5.55
+330100,"Proporção estimada de óbitos atribuíveis","Câncer de Pulmão","2023-2025",3.24,2.25,4.33
+330100,"Proporção estimada de óbitos atribuíveis","Doença Pulmonar Obstrutiva Crônica","2020-2022",3.44,2.4,4.56
+330100,"Proporção estimada de óbitos atribuíveis","Doenças do Aparelho Circulatório","2020-2022",3.54,2.93,4.42
+330100,"Proporção estimada de óbitos atribuíveis","Câncer de Pulmão","2020-2022",3.87,2.7,5.14

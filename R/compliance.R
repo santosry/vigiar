@@ -311,10 +311,25 @@ print.vigiar_compliance <- function(x, ...) {
 
   # Check against schema if we have one
   schema_ok <- TRUE
+  missing <- character(0)
+  extra <- character(0)
   if (!is.null(.vigiar_env$esquema) && tabela %in% names(.vigiar_env$esquema)) {
     expected_cols <- names(.vigiar_env$esquema[[tabela]])
-    missing <- setdiff(expected_cols, col_names)
-    extra <- setdiff(col_names, expected_cols)
+    dict <- .vigiar_dicionario_interno(tabela)
+    std_map <- character(length(expected_cols))
+    if (!is.null(dict) && nrow(dict) > 0) {
+      idx <- match(expected_cols, dict$original_name)
+      std_map <- ifelse(
+        is.na(idx) | is.na(dict$standard_name[idx]) | !nzchar(dict$standard_name[idx]),
+        expected_cols,
+        dict$standard_name[idx]
+      )
+    } else {
+      std_map <- expected_cols
+    }
+    presente <- expected_cols %in% col_names | std_map %in% col_names
+    missing <- expected_cols[!presente]
+    extra <- setdiff(col_names, c(expected_cols, std_map))
     if (length(missing) > 0) {
       issues <- c(issues, sprintf(
         "Colunas esperadas ausentes: %s",
@@ -338,6 +353,8 @@ print.vigiar_compliance <- function(x, ...) {
     n_dup      = n_dup,
     na_total   = na_total,
     na_pct     = na_pct,
+    missing_cols = missing,
+    extra_cols = extra,
     details    = issues
   )
 
@@ -402,7 +419,7 @@ print.vigiar_compliance <- function(x, ...) {
   current_year <- as.integer(format(Sys.Date(), "%Y"))
 
   if ("ano" %in% names(dados)) {
-    anos <- as.integer(dados$ano)
+    anos <- suppressWarnings(as.integer(dados$ano))
     anos <- anos[!is.na(anos)]
     bad_anos <- sum(anos < 2000 | anos > current_year)
     if (bad_anos > 0) {
@@ -414,7 +431,7 @@ print.vigiar_compliance <- function(x, ...) {
   }
 
   if ("mes" %in% names(dados)) {
-    meses <- as.integer(dados$mes)
+    meses <- suppressWarnings(as.integer(dados$mes))
     meses <- meses[!is.na(meses)]
     bad_mes <- sum(meses < 1 | meses > 12)
     if (bad_mes > 0) {

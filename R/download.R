@@ -63,6 +63,13 @@ vigiar_esquema <- function(tabela = NULL) {
 #' @param timeout Timeout in seconds for the HTTP request.
 #' @param uf UF filter. Filters data client-side. Use `NULL` for no filter. Default `"RJ"`.
 #' @param direcao Sort direction: `"asc"` (ascending) or `"desc"` (descending).
+#' @param filtro_municipio Optional IBGE municipality code (6 digits) applied
+#'   as a server-side filter in the Power BI query. This avoids downloading the
+#'   whole country table when only one municipality (for example Campos dos
+#'   Goytacazes, code 330100) is needed.
+#' @param filtro_uf Optional UF code (for example \code{"RJ"}) applied as a
+#'   server-side filter when the table has a UF column. This avoids downloading
+#'   the whole country table for statewide analyses.
 #' @return A [tibble::tibble()] with the downloaded data.
 #' @examples
 #' \dontrun{
@@ -73,7 +80,9 @@ vigiar_esquema <- function(tabela = NULL) {
 #' @export
 vigiar_baixar <- function(tabela, colunas = NULL, ordenar_por = NULL,
                           limite = NULL, timeout = 120, uf = "RJ",
-                          direcao = c("asc", "desc")) {
+                          direcao = c("asc", "desc"),
+                          filtro_municipio = NULL,
+                          filtro_uf = NULL) {
   # Validate arguments (checkmate — microdatasus pattern)
   checkmate::assert_string(tabela, null.ok = FALSE)
   checkmate::assert_character(colunas, null.ok = TRUE, any.missing = FALSE)
@@ -82,15 +91,20 @@ vigiar_baixar <- function(tabela, colunas = NULL, ordenar_por = NULL,
   checkmate::assert_number(timeout, lower = 1, upper = 600)
   checkmate::assert_character(uf, null.ok = TRUE)
   checkmate::assert_choice(direcao[1], c("asc", "desc"))
+  checkmate::assert_integerish(
+    filtro_municipio,
+    lower = 110001, upper = 530010, len = 1, null.ok = TRUE
+  )
+  checkmate::assert_string(filtro_uf, null.ok = TRUE)
 
   if (is.null(.vigiar_env$sessao)) {
     stop("Nenhuma sessao ativa. Execute vigiar_conectar() primeiro.")
   }
   .vigiar_check_tabela(tabela)
 
-  # Em pipelines nao interativos (Rscript/CI), exige que o schema ao vivo
+  # Em pipelines não interativos (Rscript/CI), exige que o schema ao vivo
   # tenha sido validado com vigiar_status() antes do download. Isso evita
-  # que uma mudanca de schema produza dados truncados sem erro visivel.
+  # que uma mudança de schema produza dados truncados sem erro visivel.
   stopifnot(
     "Execute vigiar_status() e confirme tables_ok == TRUE antes de vigiar_baixar*() em pipelines nao interativos." =
       interactive() || isTRUE(.vigiar_env$status_verificado)
@@ -100,13 +114,65 @@ vigiar_baixar <- function(tabela, colunas = NULL, ordenar_por = NULL,
   .vigiar_log("INFO", sprintf("Iniciando download: %s", tabela), table = tabela)
   cli::cli_alert_info("Baixando tabela '{tabela}'...")
 
+  where <- list()
+  if (!is.null(filtro_municipio)) {
+    col_filtro <- .vigiar_coluna_municipio(tabela)
+    if (is.na(col_filtro)) {
+      stop(
+        "A tabela '", tabela, "' nao possui coluna municipal reconhecida ",
+        "para filtro_municipio."
+      )
+    }
+    valor_literal <- paste0(as.integer(filtro_municipio), "L")
+    where[[length(where) + 1L]] <- list(
+      Condition = list(
+        Comparison = list(
+          ComparisonKind = 0L,
+          Left = list(
+            Column = list(
+              Expression = list(SourceRef = list(Source = tabela)),
+              Property = col_filtro
+            )
+          ),
+          Right = list(Literal = list(Value = valor_literal))
+        )
+      )
+    )
+  }
+  if (!is.null(filtro_uf)) {
+    col_uf <- .vigiar_coluna_uf(tabela)
+    if (is.na(col_uf)) {
+      stop(
+        "A tabela '", tabela, "' nao possui coluna de UF reconhecida ",
+        "para filtro_uf."
+      )
+    }
+    valor_literal <- paste0("'", toupper(filtro_uf), "'")
+    where[[length(where) + 1L]] <- list(
+      Condition = list(
+        Comparison = list(
+          ComparisonKind = 0L,
+          Left = list(
+            Column = list(
+              Expression = list(SourceRef = list(Source = tabela)),
+              Property = col_uf
+            )
+          ),
+          Right = list(Literal = list(Value = valor_literal))
+        )
+      )
+    )
+  }
+  if (length(where) == 0L) where <- NULL
+
   query <- .vigiar_construir_query(
     tabela      = tabela,
     colunas     = colunas,
     ordenar_por = ordenar_por,
     limite      = limite,
     direcao     = if (direcao[1] == "desc") 2L else 1L,
-    modelo_id   = .vigiar_env$sessao$model_id
+    modelo_id   = .vigiar_env$sessao$model_id,
+    where       = where
   )
 
   resposta <- .vigiar_executar_query(
@@ -125,7 +191,10 @@ vigiar_baixar <- function(tabela, colunas = NULL, ordenar_por = NULL,
       cli::cli_alert_info("Filtro UF='{uf}' ({col_uf}): {nrow(dados)} linhas (de {n_antes}).")
     } else {
       # Fall back to municipality code range
-      col_muni <- intersect(c("muni", "cod_municipio", "ID_MUNI", "codigo_ibge", "MUN_COD"), names(dados))[1]
+      col_muni <- intersect(
+        c("muni", "cod_municipio", "ID_MUNI", "codigo_ibge", "MUN_COD", "cod_mun"),
+        names(dados)
+      )[1]
       if (!is.na(col_muni) && toupper(uf) == "RJ") {
         n_antes <- nrow(dados)
         dados <- dados[as.integer(dados[[col_muni]]) >= RJ_MUNI_RANGE[1] &

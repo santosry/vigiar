@@ -35,7 +35,7 @@ vigiar_conectar <- function(refresh = FALSE, timeout = 30, max_retries = 3) {
     return(invisible(.vigiar_env$sessao))
   }
 
-  # Nova sessao: invalida qualquer verificacao de schema anterior.
+  # Nova sessão: inválida qualquer verificação de schema anterior.
   .vigiar_env$status_verificado <- FALSE
 
   # Step 1 -- Fetch dashboard page (shared with vigiar_client())
@@ -268,7 +268,7 @@ vigiar_status <- function() {
   )
 
   # Registra se o schema ao vivo foi validado, para que vigiar_baixar()
-  # possa exigir essa checagem em pipelines nao interativos.
+  # possa exigir essa checagem em pipelines não interativos.
   .vigiar_env$status_verificado <- isTRUE(online && tables_ok)
 
   if (online && tables_ok) {
